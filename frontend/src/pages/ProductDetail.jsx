@@ -5,6 +5,8 @@ import { Heart, RotateCcw, ShoppingBag, Star, Truck } from "lucide-react";
 import ProductCard from "../features/catalog/components/ProductCard";
 import ProductGallery from "../features/catalog/components/ProductGallery";
 import ScrollSlider from "../components/ScrollSlider";
+import SellerInfoCard from "../features/sellers/components/SellerInfoCard";
+import { getSeller } from "../features/sellers/data/sellers";
 import NotFound from "./NotFound";
 import { getProduct, products } from "../features/catalog/data/catalog";
 import { formatPrice } from "../utils/format";
@@ -41,6 +43,8 @@ function Detail({ product }) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 8)
     .map(({ p }) => p);
+
+  const seller = getSeller(product.sellerId);
 
   const onAdd = () => {
     if (!size) {
@@ -155,6 +159,8 @@ function Detail({ product }) {
               <RotateCcw size={18} /> 14-day easy returns and exchanges
             </li>
           </ul>
+
+          {seller && <SellerInfoCard seller={seller} />}
 
           <div className="pdp__desc">
             <h2>Product details</h2>

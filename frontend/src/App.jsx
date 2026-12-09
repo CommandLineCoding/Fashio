@@ -13,6 +13,7 @@ import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
 import Profile from "./pages/Profile";
 import Seller from "./pages/Seller";
+import SellerDetails from "./pages/SellerDetails";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="bag" element={<Bag />} />
           <Route path="seller" element={<Seller />} />
+          <Route path="sellers/:sellerId" element={<SellerDetails />} />
           <Route element={<ProtectedRoute />}>
             <Route path="checkout" element={<Checkout />} />
             <Route path="order/:id" element={<OrderSuccess />} />

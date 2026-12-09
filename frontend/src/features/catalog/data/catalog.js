@@ -1,3 +1,5 @@
+import { sellerIdForBrand } from "../../sellers/data/sellers";
+
 // Placeholder catalogue. Replace with API data once product endpoints exist.
 const img = (seed, w = 800, h = 1000) =>
   `https://picsum.photos/seed/${seed}/${w}/${h}`;
@@ -410,6 +412,7 @@ const RELEASE_BASE = Date.UTC(2026, 11, 1);
 export const products = baseProducts.map((p, i) => ({
   ...p,
   slug: p.id,
+  sellerId: sellerIdForBrand(p.brand),
   color: COLORS[p.id],
   reviewCount: REVIEW_COUNTS[i],
   createdAt: new Date(RELEASE_BASE - DAYS_OLD[i] * 86400000).toISOString(),
@@ -432,3 +435,6 @@ export const PRICE_STEP = 500;
 export const PRICE_MAX =
   Math.ceil(Math.max(...products.map((p) => p.price)) / PRICE_STEP) *
   PRICE_STEP;
+
+export const getSellerProducts = (sellerId) =>
+  products.filter((p) => p.sellerId === sellerId);
