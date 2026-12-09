@@ -16,9 +16,14 @@ export default function CartItemRow({
 
   return (
     <li className="line">
-      <Link to={`/product/${id}`} className="line__img">
+      <Link
+        to={`/product/${id}`}
+        className="line__img"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <img
-          src={product.image}
+          src={product.thumb}
           alt=""
           width="120"
           height="150"

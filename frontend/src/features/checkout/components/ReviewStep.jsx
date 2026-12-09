@@ -30,7 +30,7 @@ export default function ReviewStep({
         <ul className="review__items">
           {lines.map(({ id, size, qty, product }) => (
             <li key={`${id}-${size}`}>
-              <img src={product.image} alt="" width="56" height="70" />
+              <img src={product.thumb} alt="" width="56" height="70" />
               <div>
                 <p className="product__brand">{product.brand}</p>
                 <p>{product.name}</p>

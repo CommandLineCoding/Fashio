@@ -1,8 +1,8 @@
+import { placeholderImage } from "../../../utils/image";
 import { sellerIdForBrand } from "../../sellers/data/sellers";
 
 // Placeholder catalogue. Replace with API data once product endpoints exist.
-const img = (seed, w = 800, h = 1000) =>
-  `https://picsum.photos/seed/${seed}/${w}/${h}`;
+const img = (seed, w = 800, h = 1000) => placeholderImage(seed, w, h);
 
 const CLOTHING_SIZES = ["S", "M", "L", "XL", "XXL"];
 const KIDS_SIZES = ["2-3Y", "4-5Y", "6-7Y", "8-9Y"];
@@ -37,7 +37,10 @@ function make(
     rating,
     description,
     images: [1, 2, 3, 4].map((n) => img(`${id}-${n}`)),
+    thumbs: [1, 2, 3, 4].map((n) => img(`${id}-${n}`, 168, 210)),
     image: img(`${id}-1`, 640, 800),
+    imageSeed: `${id}-1`,
+    thumb: img(`${id}-1`, 240, 300),
   };
 }
 

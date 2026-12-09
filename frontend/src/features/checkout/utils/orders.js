@@ -15,7 +15,7 @@ export function buildOrder({ lines, address, payment, totals }) {
       name: product.name,
       brand: product.brand,
       price: product.price,
-      image: product.image,
+      image: product.thumb ?? product.image,
     })),
   };
 }

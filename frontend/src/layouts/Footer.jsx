@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="container footer__grid">
         {footerColumns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h3 className="footer__title">{col.title}</h3>
+            <h2 className="footer__title">{col.title}</h2>
             <ul>
               {col.links.map((link) => (
                 <li key={link.label}>
@@ -33,7 +33,7 @@ export default function Footer() {
         ))}
 
         <div>
-          <h3 className="footer__title">Stay Updated</h3>
+          <h2 className="footer__title">Stay Updated</h2>
           <p className="footer__text">
             Subscribe to our newsletter for the latest trends and offers.
           </p>

@@ -24,7 +24,13 @@ export default function OrderSuccess() {
         <ul>
           {items.map((it) => (
             <li key={`${it.id}-${it.size}`} className="success__item">
-              <img src={it.image} alt="" />
+              <img
+                src={it.image}
+                alt=""
+                width="64"
+                height="80"
+                loading="lazy"
+              />
               <div>
                 <p className="product__brand">{it.brand}</p>
                 <p>{it.name}</p>

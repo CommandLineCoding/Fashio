@@ -1,14 +1,15 @@
 :root {
-  --brand: #ff3f6c;
+  --brand: #e11d57; /* fills with white text (4.65:1) */
   --brand-dark: #bb0040;
   --ink: #1a1c22;
   --ink-soft: #4a4d57;
-  --muted: #6f737d;
+  --muted: #62666f;
   --line: #e5e6ea;
   --surface: #ffffff;
   --page: #f8f8fa;
   --field: #f3f3f5;
-  --success: #0e9f84;
+  --success: #0e9f84; /* fills, bars and icons */
+  --success-text: #0a6f5c; /* success-coloured text (6:1) */
   --warning: #b91c1c;
 
   --font-body: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;

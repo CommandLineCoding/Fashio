@@ -173,7 +173,7 @@ export default function SearchBar({ onNavigate }) {
                   {opt.kind === "product" && (
                     <>
                       <img
-                        src={opt.product.image}
+                        src={opt.product.thumb}
                         alt=""
                         width="36"
                         height="45"

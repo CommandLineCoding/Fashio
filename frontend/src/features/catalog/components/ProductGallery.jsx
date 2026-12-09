@@ -4,7 +4,7 @@ const canHover = () => window.matchMedia("(hover: hover)").matches;
 
 // Thumbnail switcher with a 2x zoom: follows the pointer on devices that
 // hover, toggles on tap/Enter elsewhere.
-export default function ProductGallery({ images, alt }) {
+export default function ProductGallery({ images, thumbs, alt }) {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState(null); // { x, y } in percent, or null
 
@@ -31,7 +31,14 @@ export default function ProductGallery({ images, alt }) {
                 setZoom(null);
               }}
             >
-              <img src={src} alt="" loading="lazy" width="84" height="105" />
+              <img
+                src={thumbs[i]}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="84"
+                height="105"
+              />
             </button>
           </li>
         ))}
@@ -65,6 +72,7 @@ export default function ProductGallery({ images, alt }) {
           width="800"
           height="1000"
           decoding="async"
+          fetchPriority="high"
           style={
             zoom
               ? {

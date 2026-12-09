@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import { RouteErrorBoundary } from "../components/ErrorBoundary";
+import PageLoader from "../components/PageLoader";
 import CartDrawer from "../features/cart/components/CartDrawer";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -15,7 +17,9 @@ export default function MainLayout() {
       <Navbar />
       <main id="main" tabIndex={-1}>
         <RouteErrorBoundary>
-          <Outlet />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </RouteErrorBoundary>
       </main>
       <Footer />
