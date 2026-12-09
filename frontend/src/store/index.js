@@ -4,6 +4,7 @@ import bag from "../features/cart/store/bagSlice";
 import cartDrawer from "../features/cart/store/cartDrawerSlice";
 import wishlist from "../features/cart/store/wishlistSlice";
 import orders from "../features/checkout/store/ordersSlice";
+import addresses from "../features/profile/store/addressesSlice";
 import { configureApiAuth } from "../services/api";
 
 const KEY = "fashio-state-v1";
@@ -28,15 +29,18 @@ function load() {
 }
 
 export const store = configureStore({
-  reducer: { auth, bag, cartDrawer, wishlist, orders },
+  reducer: { auth, bag, cartDrawer, wishlist, orders, addresses },
   preloadedState: load(),
 });
 
 store.subscribe(() => {
   try {
     // UI-only slices (such as the cart drawer) are not persisted.
-    const { auth, bag, wishlist, orders } = store.getState();
-    localStorage.setItem(KEY, JSON.stringify({ auth, bag, wishlist, orders }));
+    const { auth, bag, wishlist, orders, addresses } = store.getState();
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ auth, bag, wishlist, orders, addresses }),
+    );
   } catch {
     // storage unavailable (private mode / quota): state stays in memory only
   }

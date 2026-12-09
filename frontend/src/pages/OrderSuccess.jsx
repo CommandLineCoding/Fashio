@@ -10,7 +10,7 @@ export default function OrderSuccess() {
 
   if (!order) return <NotFound />;
 
-  const { address, items, totals, payment } = order;
+  const { address, items, totals, payment, paymentLabel } = order;
 
   return (
     <div className="container page success">
@@ -47,8 +47,11 @@ export default function OrderSuccess() {
           <div>
             <h2>Payment</h2>
             <p>
-              {payment === "cod" ? "Cash on delivery" : payment.toUpperCase()} ·{" "}
-              {formatPrice(totals.total)}
+              {paymentLabel ??
+                (payment === "cod"
+                  ? "Cash on delivery"
+                  : payment.toUpperCase())}{" "}
+              · {formatPrice(totals.total)}
             </p>
           </div>
         </div>
