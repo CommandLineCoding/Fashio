@@ -9,6 +9,8 @@ import NotFound from "./pages/NotFound";
 import ProductDetail from "./pages/ProductDetail";
 import Wishlist from "./pages/Wishlist";
 import Bag from "./pages/Bag";
+import Checkout from "./pages/Checkout";
+import OrderSuccess from "./pages/OrderSuccess";
 import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/auth.css";
@@ -25,6 +27,8 @@ export default function App() {
           <Route path="product/:id" element={<ProductDetail />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="bag" element={<Bag />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="order/:id" element={<OrderSuccess />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<AuthLayout />}>
