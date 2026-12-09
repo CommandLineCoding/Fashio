@@ -150,6 +150,13 @@
   color: var(--ink-soft);
 }
 
+.navbar__menu-btn {
+  display: none;
+  padding: 4px;
+  border: 0;
+  background: none;
+}
+
 .navbar__links a:hover,
 .navbar__links a.active {
   color: var(--ink);
@@ -318,12 +325,26 @@
 }
 
 @media (max-width: 720px) {
+  .navbar__menu-btn {
+    display: block;
+  }
+
   .navbar__links {
-    gap: 16px;
+    display: none;
+    order: 6;
+    flex: 1 0 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navbar__links.is-open {
+    display: flex;
   }
 
   .navbar__links a {
-    font-size: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
   }
 
   .navbar__actions {

@@ -1,26 +1,36 @@
+import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { Heart } from "lucide-react";
 import { formatPrice } from "../utils/format";
+import { toggleWishlist } from "../store/wishlistSlice";
+import { selectIsWished } from "../store/selectors";
 
 export default function ProductCard({ product, variant = "grid" }) {
-  const { brand, name, price, mrp, discount, image } = product;
+  const { id, brand, name, price, mrp, discount, image } = product;
+  const dispatch = useDispatch();
+  const wished = useSelector(selectIsWished(id));
 
   return (
     <article className={`product product--${variant}`}>
       <div className="product__media">
-        <img src={image} alt={`${brand} ${name}`} loading="lazy" />
+        <Link to={`/product/${id}`} tabIndex={-1} aria-hidden="true">
+          <img src={image} alt="" loading="lazy" />
+        </Link>
         {variant === "deal" ? (
           <span className="tag-off">-{discount}% OFF</span>
         ) : (
           <button
             type="button"
-            className="product__wish"
-            aria-label={`Add ${name} to wishlist`}
+            className={`product__wish${wished ? " is-on" : ""}`}
+            aria-pressed={wished}
+            aria-label={`${wished ? "Remove" : "Add"} ${name} ${wished ? "from" : "to"} wishlist`}
+            onClick={() => dispatch(toggleWishlist(id))}
           >
-            <Heart size={18} />
+            <Heart size={18} fill={wished ? "currentColor" : "none"} />
           </button>
         )}
       </div>
-      <div className="product__body">
+      <Link to={`/product/${id}`} className="product__body">
         <p className="product__brand">{brand}</p>
         <p className="product__name">{name}</p>
         <p className="product__price">
@@ -30,7 +40,7 @@ export default function ProductCard({ product, variant = "grid" }) {
             <span className="chip-off">{discount}% OFF</span>
           )}
         </p>
-      </div>
+      </Link>
     </article>
   );
 }

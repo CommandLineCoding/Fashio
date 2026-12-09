@@ -193,11 +193,13 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
-.product__wish:hover {
+.product__wish:hover,
+.product__wish.is-on {
   color: var(--brand);
 }
 
 .product__body {
+  display: block;
   padding: 12px 14px 14px;
 }
 
