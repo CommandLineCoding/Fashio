@@ -49,6 +49,10 @@ export const categories = [
 
 export const hotDeals = products.filter((p) => p.tags.includes("deal"));
 
+export const newArrivals = [...products]
+  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  .slice(0, 4);
+
 export const trending = products
   .filter((p) => p.tags.includes("trending"))
   .slice(0, 4);

@@ -1,5 +1,13 @@
-import { brands, productCategories } from "../data/catalog";
-import { discountOptions, priceRanges } from "../utils/filterProducts";
+import {
+  PRICE_MAX,
+  PRICE_STEP,
+  brands,
+  colorSwatches,
+  productCategories,
+  productColors,
+} from "../data/catalog";
+import { discountOptions } from "../utils/filterProducts";
+import PriceRangeSlider from "./PriceRangeSlider";
 
 function CheckGroup({ title, options, selected, onToggle }) {
   return (
@@ -45,8 +53,12 @@ export default function ShopFilters({ params, onChange, onClear }) {
     const next = current.includes(value)
       ? current.filter((v) => v !== value)
       : [...current, value];
-    onChange(key, next.join(","));
+    onChange({ [key]: next.join(",") });
   };
+
+  const low = Math.min(Number(params.get("minPrice")) || 0, PRICE_MAX);
+  const high = Math.min(Number(params.get("maxPrice")) || PRICE_MAX, PRICE_MAX);
+  const selectedColors = list("color");
 
   return (
     <div className="filters">
@@ -62,19 +74,48 @@ export default function ShopFilters({ params, onChange, onClear }) {
         selected={list("category")}
         onToggle={toggle("category")}
       />
-      <RadioGroup
-        title="Price"
-        name="price"
-        options={priceRanges}
-        value={params.get("price")}
-        onChange={(v) => onChange("price", v)}
-      />
+      <fieldset className="filter-group">
+        <legend>Price</legend>
+        <PriceRangeSlider
+          min={0}
+          max={PRICE_MAX}
+          step={PRICE_STEP}
+          low={low}
+          high={high}
+          onChange={(nextLow, nextHigh) =>
+            onChange({
+              minPrice: nextLow > 0 ? String(nextLow) : "",
+              maxPrice: nextHigh < PRICE_MAX ? String(nextHigh) : "",
+            })
+          }
+        />
+      </fieldset>
+      <fieldset className="filter-group">
+        <legend>Color</legend>
+        <div className="swatches">
+          {productColors.map((color) => {
+            const on = selectedColors.includes(color);
+            return (
+              <button
+                key={color}
+                type="button"
+                className={`swatch${on ? " is-on" : ""}`}
+                style={{ "--swatch": colorSwatches[color] }}
+                aria-pressed={on}
+                aria-label={color}
+                title={color}
+                onClick={() => toggle("color")(color)}
+              />
+            );
+          })}
+        </div>
+      </fieldset>
       <RadioGroup
         title="Discount"
         name="discount"
         options={discountOptions}
         value={params.get("discount")}
-        onChange={(v) => onChange("discount", v)}
+        onChange={(v) => onChange({ discount: v })}
       />
       <CheckGroup
         title="Brand"
