@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Heart, RotateCcw, ShoppingBag, Star, Truck } from "lucide-react";
 import ProductCard from "../features/catalog/components/ProductCard";
+import ProductGallery from "../features/catalog/components/ProductGallery";
+import ScrollSlider from "../components/ScrollSlider";
 import NotFound from "./NotFound";
 import { getProduct, products } from "../features/catalog/data/catalog";
 import { formatPrice } from "../utils/format";
@@ -22,14 +24,23 @@ function Detail({ product }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const wished = useSelector(selectIsWished(product.id));
-  const [active, setActive] = useState(0);
   const [size, setSize] = useState(null);
   const [error, setError] = useState(false);
   const [added, setAdded] = useState(false);
 
+  // Same category first, then same gender, so thin categories still fill up.
   const similar = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+    .filter((p) => p.id !== product.id)
+    .map((p) => ({
+      p,
+      score:
+        (p.category === product.category ? 2 : 0) +
+        (p.gender === product.gender ? 1 : 0),
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+    .map(({ p }) => p);
 
   const onAdd = () => {
     if (!size) {
@@ -53,28 +64,10 @@ function Detail({ product }) {
       </nav>
 
       <div className="pdp__grid">
-        <div className="gallery">
-          <ul className="gallery__thumbs">
-            {product.images.map((src, i) => (
-              <li key={src}>
-                <button
-                  type="button"
-                  className={i === active ? "is-active" : ""}
-                  aria-label={`Show image ${i + 1}`}
-                  onClick={() => setActive(i)}
-                >
-                  <img src={src} alt="" />
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="gallery__main">
-            <img
-              src={product.images[active]}
-              alt={`${product.brand} ${product.name}`}
-            />
-          </div>
-        </div>
+        <ProductGallery
+          images={product.images}
+          alt={`${product.brand} ${product.name}`}
+        />
 
         <div className="pdp__info">
           <p className="pdp__brand">{product.brand}</p>
@@ -175,11 +168,11 @@ function Detail({ product }) {
           <h2 id="similar-title" className="section__eyebrow">
             You may also like
           </h2>
-          <div className="trending">
+          <ScrollSlider label="similar products" slideWidth={250}>
             {similar.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
-          </div>
+          </ScrollSlider>
         </section>
       )}
     </div>

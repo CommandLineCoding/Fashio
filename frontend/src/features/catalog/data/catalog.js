@@ -39,7 +39,7 @@ function make(
   };
 }
 
-export const products = [
+const baseProducts = [
   make(
     "urban-edge-bomber",
     "Urban Edge",
@@ -354,8 +354,70 @@ export const products = [
   ),
 ];
 
+const COLORS = {
+  "urban-edge-bomber": "Green",
+  "denim-co-jeans": "Blue",
+  "luxe-carry-crossbody": "Black",
+  "stride-court-sneakers": "White",
+  "awe-resort-wear": "White",
+  "sartorial-blazer": "Grey",
+  "silk-flow-skirt": "Green",
+  "step-studio-loafers": "Beige",
+  "northline-oxford": "Blue",
+  "basil-chinos": "Beige",
+  "weekend-hoodie": "Grey",
+  "kasturi-kurta": "White",
+  "banaras-saree": "Maroon",
+  "anarkali-set": "Blue",
+  "floral-wrap-dress": "Pink",
+  "linen-coord": "Beige",
+  "studio-leggings": "Black",
+  "pace-running-tee": "Red",
+  "dino-tee": "Green",
+  "mini-dungarees": "Blue",
+  "rainbow-kids-sneakers": "Yellow",
+  "aviator-shades": "Yellow",
+  "leather-belt": "Brown",
+  "canvas-tote": "Beige",
+};
+
+export const colorSwatches = {
+  Black: "#16171b",
+  White: "#ffffff",
+  Grey: "#8a8d94",
+  Blue: "#2f6fb5",
+  Green: "#3c7a4a",
+  Beige: "#d8c3a5",
+  Maroon: "#7a1f2b",
+  Red: "#d62839",
+  Pink: "#f08aa8",
+  Yellow: "#f2c230",
+  Brown: "#7b4a2b",
+};
+
+// Placeholder popularity and release dates (days before 1 Dec 2026), in the
+// same order as the products above.
+const REVIEW_COUNTS = [
+  1280, 942, 610, 2140, 520, 388, 730, 455, 1560, 820, 1920, 310, 205, 276, 990,
+  430, 1180, 860, 640, 350, 720, 930, 540, 410,
+];
+const DAYS_OLD = [
+  40, 12, 25, 3, 18, 33, 7, 21, 5, 29, 14, 38, 2, 27, 9, 35, 16, 31, 11, 23, 6,
+  37, 20, 1,
+];
+const RELEASE_BASE = Date.UTC(2026, 11, 1);
+
+export const products = baseProducts.map((p, i) => ({
+  ...p,
+  slug: p.id,
+  color: COLORS[p.id],
+  reviewCount: REVIEW_COUNTS[i],
+  createdAt: new Date(RELEASE_BASE - DAYS_OLD[i] * 86400000).toISOString(),
+}));
+
 export const getProduct = (id) => products.find((p) => p.id === id);
 
+export const productColors = [...new Set(products.map((p) => p.color))].sort();
 export const brands = [...new Set(products.map((p) => p.brand))].sort();
 export const productCategories = [
   "Topwear",
@@ -365,3 +427,8 @@ export const productCategories = [
   "Ethnic",
   "Activewear",
 ];
+
+export const PRICE_STEP = 500;
+export const PRICE_MAX =
+  Math.ceil(Math.max(...products.map((p) => p.price)) / PRICE_STEP) *
+  PRICE_STEP;

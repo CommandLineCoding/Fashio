@@ -5,7 +5,7 @@ import { formatPrice } from "../../../utils/format";
 import { toggleWishlist } from "../../cart/store/wishlistSlice";
 import { selectIsWished } from "../../cart/store/selectors";
 
-export default function ProductCard({ product, variant = "grid" }) {
+export default function ProductCard({ product, variant = "grid", badge }) {
   const { id, brand, name, price, mrp, discount, image } = product;
   const dispatch = useDispatch();
   const wished = useSelector(selectIsWished(id));
@@ -14,8 +14,16 @@ export default function ProductCard({ product, variant = "grid" }) {
     <article className={`product product--${variant}`}>
       <div className="product__media">
         <Link to={`/product/${id}`} tabIndex={-1} aria-hidden="true">
-          <img src={image} alt="" loading="lazy" />
+          <img
+            src={image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="600"
+          />
         </Link>
+        {badge && <span className="tag-new">{badge}</span>}
         {variant === "deal" ? (
           <span className="tag-off">-{discount}% OFF</span>
         ) : (
