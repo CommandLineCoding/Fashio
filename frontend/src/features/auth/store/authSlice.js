@@ -65,6 +65,10 @@ const authSlice = createSlice({
   initialState: initialAuthState,
   reducers: {
     logout: () => initialAuthState,
+    // Profile edits stay client-side until the profile API exists.
+    updateUser(state, { payload }) {
+      state.user = { ...state.user, ...payload };
+    },
     setTokens(state, { payload }) {
       state.tokens = payload;
     },
@@ -89,7 +93,8 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout, setTokens, clearAuthError } = authSlice.actions;
+export const { logout, setTokens, updateUser, clearAuthError } =
+  authSlice.actions;
 export default authSlice.reducer;
 
 export const selectIsAuthenticated = (s) => Boolean(s.auth.tokens?.access);

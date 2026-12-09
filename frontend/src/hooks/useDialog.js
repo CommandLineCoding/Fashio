@@ -14,7 +14,12 @@ export function useDialog({ open, onClose, containerRef }) {
 
     const opener = document.activeElement;
     const focusables = () => [...container.querySelectorAll(FOCUSABLE)];
-    (focusables()[0] ?? container).focus();
+    // Prefer an element marked data-autofocus, else the first focusable one.
+    (
+      container.querySelector("[data-autofocus]") ??
+      focusables()[0] ??
+      container
+    ).focus();
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";

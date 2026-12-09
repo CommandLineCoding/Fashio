@@ -58,7 +58,7 @@ export default function OrderSuccess() {
       </div>
 
       <div className="success__actions">
-        <Link to="/profile" className="btn btn--outline btn--sm">
+        <Link to="/account/orders" className="btn btn--outline btn--sm">
           View my orders
         </Link>
         <Link to="/shop/all" className="btn btn--brand btn--sm">

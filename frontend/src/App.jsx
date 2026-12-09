@@ -11,7 +11,11 @@ import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
-import Profile from "./pages/Profile";
+import AccountLayout from "./layouts/AccountLayout";
+import AccountProfile from "./pages/account/Profile";
+import AccountAddresses from "./pages/account/Addresses";
+import AccountOrders from "./pages/account/Orders";
+import AccountOrderDetails from "./pages/account/OrderDetails";
 import Seller from "./pages/Seller";
 import SellerDetails from "./pages/SellerDetails";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -39,7 +43,17 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="checkout" element={<Checkout />} />
             <Route path="order/:id" element={<OrderSuccess />} />
-            <Route path="profile" element={<Profile />} />
+            <Route path="account" element={<AccountLayout />}>
+              <Route index element={<Navigate to="profile" replace />} />
+              <Route path="profile" element={<AccountProfile />} />
+              <Route path="addresses" element={<AccountAddresses />} />
+              <Route path="orders" element={<AccountOrders />} />
+              <Route path="orders/:id" element={<AccountOrderDetails />} />
+            </Route>
+            <Route
+              path="profile"
+              element={<Navigate to="/account/profile" replace />}
+            />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
