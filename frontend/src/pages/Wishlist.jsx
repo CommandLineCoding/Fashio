@@ -1,0 +1,33 @@
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import ProductCard from "../components/ProductCard";
+import { getProduct } from "../data/catalog";
+
+export default function Wishlist() {
+  const ids = useSelector((s) => s.wishlist.ids);
+  const items = ids.map(getProduct).filter(Boolean);
+
+  return (
+    <div className="container page">
+      <h1 className="page-title">
+        My Wishlist <span className="muted">({items.length} items)</span>
+      </h1>
+
+      {items.length ? (
+        <div className="trending page__grid">
+          {items.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      ) : (
+        <div className="empty">
+          <h2>Your wishlist is empty</h2>
+          <p>Tap the heart on any product to save it here.</p>
+          <Link to="/shop/trending" className="btn btn--brand btn--sm">
+            Discover trending
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}

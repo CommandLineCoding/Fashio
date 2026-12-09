@@ -7,6 +7,8 @@ import Register from "./pages/Register";
 import Shop from "./pages/Shop";
 import NotFound from "./pages/NotFound";
 import ProductDetail from "./pages/ProductDetail";
+import Wishlist from "./pages/Wishlist";
+import Bag from "./pages/Bag";
 import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/auth.css";
@@ -21,6 +23,8 @@ export default function App() {
           <Route path="shop" element={<Shop />} />
           <Route path="shop/:section" element={<Shop />} />
           <Route path="product/:id" element={<ProductDetail />} />
+          <Route path="wishlist" element={<Wishlist />} />
+          <Route path="bag" element={<Bag />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<AuthLayout />}>

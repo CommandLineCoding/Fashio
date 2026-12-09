@@ -466,3 +466,153 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Wishlist / bag / checkout shared */
+.page {
+  padding-top: 32px;
+  padding-bottom: 24px;
+}
+
+.page__grid {
+  margin-top: 24px;
+}
+
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.cart__lines {
+  display: grid;
+  gap: 16px;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.line__img img {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--field);
+}
+
+.line__name {
+  display: block;
+  margin: 2px 0 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.line__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.line__controls select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.line__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.line__remove:hover {
+  color: var(--warning);
+}
+
+.summary {
+  position: sticky;
+  top: 96px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.summary h2 {
+  margin-bottom: 14px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.summary dl {
+  margin: 0;
+}
+
+.summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 15px;
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.summary__save {
+  color: var(--success);
+}
+
+.summary__total {
+  margin-top: 6px;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--line);
+  font-size: 17px !important;
+  font-weight: 700;
+}
+
+.summary__note {
+  margin: 10px 0 18px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #e0f6f0;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .cart {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .line {
+    grid-template-columns: 90px 1fr;
+    gap: 12px;
+  }
+}
