@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { ChevronDown, CircleCheck, Eye, EyeOff } from "lucide-react";
@@ -26,7 +27,10 @@ const roles = [
 ];
 
 export default function Register() {
-  const [role, setRole] = useState("buyer");
+  const [searchParams] = useSearchParams();
+  const [role, setRole] = useState(
+    searchParams.get("role") === "vendor" ? "vendor" : "buyer",
+  );
   const [showPassword, setShowPassword] = useState(false);
   const {
     register,
