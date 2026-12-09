@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an idea or improvement
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation, not the solution, e.g. "I can't tell whether my order was placed when…"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Fashio?
+      multiple: true
+      options:
+        - Website (frontend)
+        - API (backend)
+        - Database
+        - Build, CI or deployment
+        - Docs
+        - Design
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to work on this myself

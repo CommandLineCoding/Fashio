@@ -1,6 +1,6 @@
 # Fashio Architecture
 
-This document explains how the Fashio monorepo is organised and the rules both halves of the codebase follow. It describes what exists today; planned work is tracked in the GitHub milestones. For workflow rules (branches, commits, PRs) see [CONTRIBUTING.md](CONTRIBUTING.md).
+This document explains how the Fashio monorepo is organised and the rules both halves of the codebase follow. It describes what exists today; planned work is tracked in the GitHub milestones. For workflow rules (branches, commits, PRs) see [CONTRIBUTING.md](../CONTRIBUTING.md), for endpoints [API_CONTRACTS.md](API_CONTRACTS.md), and for hosting [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## 1. System overview
 
@@ -27,8 +27,8 @@ The two apps are decoupled: the frontend only talks to the backend over HTTP, an
 ├── frontend/           React single-page app (Vite)
 ├── compose.yaml        db + migration + backend + frontend for local development
 ├── .env.example        copy to .env; ports, database and OAuth settings
-├── .github/            CI workflows, issue templates, pull request template
-├── ARCHITECTURE.md     this file
+├── .github/            CI workflows, issue forms, pull request template
+├── docs/               this file, API contracts, deployment guide, screenshots
 └── CONTRIBUTING.md     contribution workflow and standards
 ```
 
@@ -67,7 +67,7 @@ Rules:
   ```
 
 - Validation failures use DRF's standard error body (`400` with field errors); authentication failures use `401`.
-- Authentication is JWT based: login and register return an `access_token` and a `refresh_token`. Clients send the access token as `Authorization: Bearer <token>`.
+- Authentication is JWT based: login and register return an `access_token` and a `refresh_token`. Clients send the access token as `Authorization: Bearer <token>`. The server does not accept it yet: the default DRF authentication class still needs to change to simplejwt's.
 - Social login uses the OAuth authorization-code flow: `GET /api/auth/<provider>/` redirects to the provider and `GET /api/auth/<provider>/callback/` completes the exchange. Only Google is implemented today.
 - Business rules (price snapshotting, stock checks, order state changes) live in the backend. The frontend never computes anything it is not allowed to trust.
 
@@ -137,22 +137,3 @@ docker compose up --build      # or: podman compose up --build
 | `frontend-deploy.yml` | builds the frontend and validates the Cloudflare config; on `main` it also deploys |
 
 A pull request is mergeable only when the relevant workflow is green.
-
-## 7. Frontend hosting (Cloudflare Workers)
-
-The built SPA is served as static assets by a Cloudflare Worker named `fashio` (`frontend/wrangler.jsonc`). Unknown paths return `index.html`, so client-side routes can be opened directly; response headers come from `frontend/public/_headers`. `frontend-deploy.yml` deploys on every push to `main` that touches `frontend/`, and can also be run by hand from the Actions tab.
-
-One-time setup by a repository admin:
-
-1. The `commandlinecoding.in` zone must be on the same Cloudflare account, with no existing DNS record for `fashio`.
-2. Create an API token from the **Edit Cloudflare Workers** template, limited to your account and the `commandlinecoding.in` zone, and copy the account ID.
-3. Add both as repository secrets. Each command prompts for the value, so it never lands in shell history:
-
-   ```bash
-   gh secret set CLOUDFLARE_API_TOKEN
-   gh secret set CLOUDFLARE_ACCOUNT_ID
-   ```
-
-4. Run the **Frontend Deploy** workflow (or push to `main`). The site appears at `https://fashio.commandlinecoding.in` (the certificate can take a few minutes the first time).
-
-Until the secrets exist the deploy job is skipped and the workflow stays green. The hosted site uses mock sign-in, payments and data unless you set the repository variable `VITE_API_BASE_URL`; pointing it at a real API also requires that API to allow the site's origin (CORS).
