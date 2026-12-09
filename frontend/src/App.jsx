@@ -17,6 +17,8 @@ import AccountAddresses from "./pages/account/Addresses";
 import AccountOrders from "./pages/account/Orders";
 import AccountOrderDetails from "./pages/account/OrderDetails";
 import Seller from "./pages/Seller";
+import Info from "./pages/Info";
+import Toaster from "./features/notifications/components/Toaster";
 import SellerDetails from "./pages/SellerDetails";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
@@ -29,6 +31,7 @@ import "./styles/pages.css";
 export default function App() {
   return (
     <BrowserRouter>
+      <Toaster />
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
@@ -39,6 +42,7 @@ export default function App() {
           <Route path="cart" element={<Cart />} />
           <Route path="bag" element={<Navigate to="/cart" replace />} />
           <Route path="seller" element={<Seller />} />
+          <Route path="info/:topic" element={<Info />} />
           <Route path="sellers/:sellerId" element={<SellerDetails />} />
           <Route element={<ProtectedRoute />}>
             <Route path="checkout" element={<Checkout />} />

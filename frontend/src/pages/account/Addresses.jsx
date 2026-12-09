@@ -11,10 +11,12 @@ import {
   setDefaultAddress,
   updateAddress,
 } from "../../features/profile/store/addressesSlice";
+import { useToast } from "../../features/notifications/useToast";
 
 export default function AccountAddresses() {
   const dispatch = useDispatch();
   const addresses = useSelector(selectAddresses);
+  const toast = useToast();
   // null | { type: "add" } | { type: "edit" | "delete", address }
   const [modal, setModal] = useState(null);
   const close = useCallback(() => setModal(null), []);
@@ -22,8 +24,10 @@ export default function AccountAddresses() {
   const submit = (values) => {
     if (modal.type === "edit") {
       dispatch(updateAddress({ id: modal.address.id, changes: values }));
+      toast.success("Address updated");
     } else {
       dispatch(addAddress(values));
+      toast.success("Address added");
     }
     close();
   };
@@ -67,7 +71,10 @@ export default function AccountAddresses() {
                     <button
                       type="button"
                       className="link-button"
-                      onClick={() => dispatch(setDefaultAddress(address.id))}
+                      onClick={() => {
+                        dispatch(setDefaultAddress(address.id));
+                        toast.success("Default address changed");
+                      }}
                     >
                       Set as default
                     </button>
@@ -114,6 +121,7 @@ export default function AccountAddresses() {
               data-autofocus
               onClick={() => {
                 dispatch(removeAddress(modal.address.id));
+                toast.info("Address deleted");
                 close();
               }}
             >

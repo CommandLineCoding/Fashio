@@ -13,10 +13,12 @@ import {
   selectAuthStatus,
 } from "../features/auth/store/authSlice";
 import { zodResolver } from "../utils/zodResolver";
+import { useToast } from "../features/notifications/useToast";
 
 export default function Login() {
   const dispatch = useDispatch();
   const status = useSelector(selectAuthStatus);
+  const toast = useToast();
   const serverError = useSelector((s) => s.auth.error);
   const {
     register,
@@ -31,7 +33,13 @@ export default function Login() {
 
   // On success the auth state flips and AuthLayout redirects to where the
   // user was heading (or home).
-  const onSubmit = (values) => dispatch(loginUser(values));
+  const onSubmit = async (values) => {
+    const result = await dispatch(loginUser(values));
+    if (loginUser.fulfilled.match(result)) {
+      const { user } = result.payload;
+      toast.success(`Welcome back, ${user.name ?? user.username}!`);
+    }
+  };
   const loading = status === "loading";
 
   return (

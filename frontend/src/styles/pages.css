@@ -2221,3 +2221,33 @@
     border-left: 3px solid var(--line);
   }
 }
+
+/* Info pages and error fallback */
+.info {
+  max-width: 760px;
+}
+
+.info__intro {
+  margin: 8px 0 20px;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.info__points {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.info__points li {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.empty__icon {
+  color: var(--brand);
+}

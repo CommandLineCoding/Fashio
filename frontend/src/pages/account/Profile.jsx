@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { z } from "zod";
 import EditableField from "../../features/profile/components/EditableField";
 import { selectUser, updateUser } from "../../features/auth/store/authSlice";
+import { useToast } from "../../features/notifications/useToast";
 
 const nameSchema = z.string().trim().min(2, "Enter your full name");
 const emailSchema = z.email("Enter a valid email address");
@@ -16,7 +17,11 @@ const phoneSchema = z
 export default function AccountProfile() {
   const dispatch = useDispatch();
   const user = useSelector(selectUser);
-  const save = (key) => (value) => dispatch(updateUser({ [key]: value }));
+  const toast = useToast();
+  const save = (key) => (value) => {
+    dispatch(updateUser({ [key]: value }));
+    toast.success("Profile updated");
+  };
 
   return (
     <>

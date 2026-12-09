@@ -10,6 +10,7 @@ import PaymentStep from "../features/checkout/components/PaymentStep";
 import ReviewStep from "../features/checkout/components/ReviewStep";
 import { placeOrder } from "../features/checkout/store/ordersSlice";
 import { buildOrder } from "../features/checkout/utils/orders";
+import { useToast } from "../features/notifications/useToast";
 
 const STEPS = ["Address", "Review", "Payment"];
 const HEADINGS = ["Delivery address", "Review your order", "Payment"];
@@ -19,6 +20,7 @@ export default function Checkout() {
   const navigate = useNavigate();
   const lines = useSelector(selectBagLines);
   const totals = summarize(lines);
+  const toast = useToast();
   const [step, setStep] = useState(0);
   const [address, setAddress] = useState(null);
   const [placed, setPlaced] = useState(false);
@@ -43,6 +45,7 @@ export default function Checkout() {
     setPlaced(true);
     dispatch(placeOrder(order));
     dispatch(clearBag());
+    toast.success("Order placed successfully!");
     navigate(`/order/${order.id}`, { replace: true });
   };
 

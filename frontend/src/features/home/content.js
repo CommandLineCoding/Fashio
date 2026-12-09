@@ -60,14 +60,35 @@ export const trending = products
 export const footerColumns = [
   {
     title: "Customer Care",
-    links: ["Contact Us", "Track Order", "Returns & Refunds", "FAQs"],
+    links: [
+      { label: "Contact Us", to: "/info/contact" },
+      { label: "Track Order", to: "/account/orders" },
+      { label: "Returns & Refunds", to: "/info/returns" },
+      { label: "FAQs", to: "/info/faqs" },
+    ],
   },
   {
     title: "About Fashio",
-    links: ["Our Story", "Careers", "Press", "Sustainability"],
+    links: [
+      { label: "Our Story", to: "/info/our-story" },
+      { label: "Careers", to: "/info/careers" },
+      { label: "Press", to: "/info/press" },
+      { label: "Sustainability", to: "/info/sustainability" },
+    ],
   },
   {
     title: "Partner With Us",
-    links: ["Seller Registration", "Affiliate Program", "Wholesale"],
+    links: [
+      { label: "Seller Registration", to: "/seller" },
+      { label: "Affiliate Program", to: "/info/affiliate" },
+      { label: "Wholesale", to: "/info/wholesale" },
+    ],
   },
+];
+
+export const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/" },
+  { label: "Facebook", href: "https://www.facebook.com/" },
+  { label: "X", href: "https://x.com/" },
+  { label: "YouTube", href: "https://www.youtube.com/" },
 ];

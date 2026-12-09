@@ -1,5 +1,6 @@
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { RouteErrorBoundary } from "../components/ErrorBoundary";
 import Logo from "../components/Logo";
 import { selectIsAuthenticated } from "../features/auth/store/authSlice";
 
@@ -42,7 +43,9 @@ export default function AuthLayout() {
         )}
       </header>
       <main className="auth__main">
-        <Outlet />
+        <RouteErrorBoundary>
+          <Outlet />
+        </RouteErrorBoundary>
       </main>
     </div>
   );

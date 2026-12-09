@@ -13,12 +13,14 @@ import {
 } from "../../features/checkout/utils/status";
 import AddressCard from "../../features/profile/components/AddressCard";
 import { formatPrice } from "../../utils/format";
+import { useToast } from "../../features/notifications/useToast";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "long" });
 
 export default function AccountOrderDetails() {
   const { id } = useParams();
   const dispatch = useDispatch();
+  const toast = useToast();
   const order = useSelector((s) => s.orders.list.find((o) => o.id === id));
   const [confirming, setConfirming] = useState(false);
   const closeConfirm = useCallback(() => setConfirming(false), []);
@@ -115,6 +117,7 @@ export default function AccountOrderDetails() {
               data-autofocus
               onClick={() => {
                 dispatch(cancelOrder(order.id));
+                toast.info("Order cancelled");
                 closeConfirm();
               }}
             >

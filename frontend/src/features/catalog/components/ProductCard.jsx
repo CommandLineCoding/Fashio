@@ -4,11 +4,18 @@ import { Heart } from "lucide-react";
 import { formatPrice } from "../../../utils/format";
 import { toggleWishlist } from "../../cart/store/wishlistSlice";
 import { selectIsWished } from "../../cart/store/selectors";
+import { useToast } from "../../notifications/useToast";
 
 export default function ProductCard({ product, variant = "grid", badge }) {
   const { id, brand, name, price, mrp, discount, image } = product;
   const dispatch = useDispatch();
   const wished = useSelector(selectIsWished(id));
+  const toast = useToast();
+
+  const toggle = () => {
+    dispatch(toggleWishlist(id));
+    toast.info(wished ? "Removed from wishlist" : "Added to wishlist");
+  };
 
   return (
     <article className={`product product--${variant}`}>
@@ -32,7 +39,7 @@ export default function ProductCard({ product, variant = "grid", badge }) {
             className={`product__wish${wished ? " is-on" : ""}`}
             aria-pressed={wished}
             aria-label={`${wished ? "Remove" : "Add"} ${name} ${wished ? "from" : "to"} wishlist`}
-            onClick={() => dispatch(toggleWishlist(id))}
+            onClick={toggle}
           >
             <Heart size={18} fill={wished ? "currentColor" : "none"} />
           </button>
