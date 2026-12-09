@@ -92,7 +92,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: production
-      url: ${{ steps.deploy.outputs.deployment-url }}
+      url: https://fashio.commandlinecoding.in
 
     steps:
       - name: Checkout Cloudflare config

@@ -9,6 +9,9 @@
     // Serve index.html for unknown paths so deep links such as /shop/men work.
     "not_found_handling": "single-page-application",
   },
-  "workers_dev": true,
+  // Cloudflare creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "fashio.commandlinecoding.in", "custom_domain": true }],
+  // One public address only: no *.workers.dev copy.
+  "workers_dev": false,
   "preview_urls": false,
 }
