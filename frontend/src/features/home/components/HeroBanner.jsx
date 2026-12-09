@@ -11,7 +11,7 @@ export default function HeroBanner({ hero }) {
         src={placeholderImage(hero.imageSeed, 1200, 585)}
         srcSet={placeholderSrcSet(
           hero.imageSeed,
-          [640, 960, 1280, 1920],
+          [640, 960, 1280, 1920, 2560],
           0.4875,
         )}
         sizes="100vw"

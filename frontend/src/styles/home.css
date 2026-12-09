@@ -415,3 +415,55 @@
 .hero__content {
   z-index: 2;
 }
+
+/* Phones */
+@media (max-width: 720px) {
+  .section {
+    padding-top: 32px;
+  }
+
+  .deals {
+    margin-top: 32px;
+  }
+
+  /* two lines instead of cutting product names off in narrow cards */
+  .product__name {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider__track {
+    gap: 10px;
+  }
+
+  .slider__track > li {
+    flex-basis: min(var(--slide-w, 240px), 68vw);
+  }
+
+  .slider--cats .slider__track > li {
+    flex: 0 0 80px;
+  }
+
+  .category {
+    gap: 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .category img {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* Touch screens swipe; the arrow buttons would only cover the cards. */
+@media (hover: none) {
+  .slider__btn {
+    display: none;
+  }
+}
