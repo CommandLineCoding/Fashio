@@ -6,6 +6,7 @@ import CartSummary from "../features/cart/components/CartSummary";
 import { removeFromBag, setQty } from "../features/cart/store/bagSlice";
 import { toggleWishlist } from "../features/cart/store/wishlistSlice";
 import { selectBagLines, summarize } from "../features/cart/store/selectors";
+import { useToast } from "../features/notifications/useToast";
 
 export default function Cart() {
   const dispatch = useDispatch();
@@ -13,6 +14,7 @@ export default function Cart() {
   const lines = useSelector(selectBagLines);
   const wishIds = useSelector((s) => s.wishlist.ids);
   const totals = summarize(lines);
+  const toast = useToast();
 
   if (!lines.length) {
     return (
@@ -32,6 +34,7 @@ export default function Cart() {
   const saveForLater = ({ id, size }) => {
     if (!wishIds.includes(id)) dispatch(toggleWishlist(id));
     dispatch(removeFromBag({ id, size }));
+    toast.success("Saved to your wishlist");
   };
 
   return (
@@ -51,9 +54,10 @@ export default function Cart() {
               onQtyChange={(qty) =>
                 dispatch(setQty({ id: line.id, size: line.size, qty }))
               }
-              onRemove={() =>
-                dispatch(removeFromBag({ id: line.id, size: line.size }))
-              }
+              onRemove={() => {
+                dispatch(removeFromBag({ id: line.id, size: line.size }));
+                toast.info("Removed from your bag");
+              }}
               onSaveForLater={() => saveForLater(line)}
             />
           ))}

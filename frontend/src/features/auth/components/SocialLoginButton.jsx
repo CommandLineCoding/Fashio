@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { GithubIcon, GoogleIcon } from "../../../components/BrandIcons";
 import { selectAuthStatus, socialLogin } from "../store/authSlice";
+import { useToast } from "../../notifications/useToast";
 
 const providers = {
   google: { label: "Google", Icon: GoogleIcon },
@@ -15,10 +16,14 @@ export default function SocialLoginButton({
 }) {
   const dispatch = useDispatch();
   const loading = useSelector(selectAuthStatus) === "loading";
+  const toast = useToast();
   const { label, Icon } = providers[provider];
 
   const onClick = async () => {
     const result = await dispatch(socialLogin(provider));
+    if (socialLogin.fulfilled.match(result) && result.payload) {
+      toast.success(`Signed in with ${label}.`);
+    }
     if (socialLogin.rejected.match(result)) {
       onError?.(result.payload?.message ?? `Could not continue with ${label}.`);
     }

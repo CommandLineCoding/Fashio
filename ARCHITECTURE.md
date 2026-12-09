@@ -84,6 +84,7 @@ frontend/src/
 │   ├── profile/    saved addresses slice, address form and card, inline-editable fields
 │   ├── reviews/    reviews slice, rating components, review list and write-a-review modal
 │   ├── sellers/    seller directory, seller card and products-by-seller grid
+│   ├── notifications/ toast slice, `useToast` hook and the global `Toaster`
 │   └── home/       landing page sections, content and hooks
 ├── hooks/          shared hooks (useDialog: focus trap, Escape, scroll lock for dialogs)
 ├── layouts/        page shells: MainLayout, AuthLayout, AccountLayout, Navbar, Footer
@@ -102,6 +103,7 @@ Rules:
 - **State:** Redux Toolkit slices live inside their feature and are registered in `store/index.js`. Auth, bag, wishlist, orders, addresses and reviews are persisted to `localStorage` so the shopping flow survives a reload; UI-only state (such as the cart drawer) is not.
 - **Forms:** React Hook Form with Zod schemas.
 - **API client:** all HTTP goes through `services/api.js`. With `VITE_API_BASE_URL` unset (or `VITE_USE_MOCK_API=true`) the services fall back to local mocks so the UI stays demoable without a backend.
+- **Feedback and errors:** call `useToast()` (`toast.success/error/info`) to confirm actions; `Toaster` is mounted once in `App.jsx`. Pages render inside `RouteErrorBoundary` (see `components/ErrorBoundary.jsx`), so a render error replaces the page, not the header and footer.
 - **Dialogs and drawers:** build them on `components/Modal` or `hooks/useDialog` so focus handling, Escape and scroll locking stay consistent.
 - **Styling:** plain CSS using the design tokens declared in `src/index.css` (`--brand`, `--ink`, `--line`, ...). Reuse existing classes (`.btn`, `.input`, `.panel`, `.chip-off`) before adding new ones. Layouts must work from 320px up with no horizontal scroll: grid tracks use `minmax(0, 1fr)`.
 - **Lint rules to know:** the React Compiler ESLint rules reject impure calls (`Date.now()`) and ref reads during render. Keep such code in `utils/` or inside event handlers.

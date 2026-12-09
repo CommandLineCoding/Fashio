@@ -7,6 +7,7 @@ import { formatPrice } from "../../../utils/format";
 import { removeFromBag } from "../store/bagSlice";
 import { closeCart } from "../store/cartDrawerSlice";
 import { selectBagLines, summarize } from "../store/selectors";
+import { useToast } from "../../notifications/useToast";
 
 // Slide-in mini cart opened from the header bag button.
 export default function CartDrawer() {
@@ -15,6 +16,7 @@ export default function CartDrawer() {
   const lines = useSelector(selectBagLines);
   const totals = summarize(lines);
   const panelRef = useRef(null);
+  const toast = useToast();
   const close = useCallback(() => dispatch(closeCart()), [dispatch]);
 
   useDialog({ open, onClose: close, containerRef: panelRef });
@@ -68,7 +70,10 @@ export default function CartDrawer() {
                     type="button"
                     className="mini__remove"
                     aria-label={`Remove ${product.name}`}
-                    onClick={() => dispatch(removeFromBag({ id, size }))}
+                    onClick={() => {
+                      dispatch(removeFromBag({ id, size }));
+                      toast.info("Removed from your bag");
+                    }}
                   >
                     <X size={16} />
                   </button>

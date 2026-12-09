@@ -15,6 +15,7 @@ import { addToBag } from "../features/cart/store/bagSlice";
 import { openCart } from "../features/cart/store/cartDrawerSlice";
 import { toggleWishlist } from "../features/cart/store/wishlistSlice";
 import { selectIsWished } from "../features/cart/store/selectors";
+import { useToast } from "../features/notifications/useToast";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -28,6 +29,7 @@ function Detail({ product }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const wished = useSelector(selectIsWished(product.id));
+  const toast = useToast();
   const [size, setSize] = useState(null);
   const [error, setError] = useState(false);
   const [added, setAdded] = useState(false);
@@ -142,7 +144,12 @@ function Detail({ product }) {
               type="button"
               className={`btn btn--outline btn--lg${wished ? " is-on" : ""}`}
               aria-pressed={wished}
-              onClick={() => dispatch(toggleWishlist(product.id))}
+              onClick={() => {
+                dispatch(toggleWishlist(product.id));
+                toast.info(
+                  wished ? "Removed from wishlist" : "Added to wishlist",
+                );
+              }}
             >
               <Heart size={20} fill={wished ? "currentColor" : "none"} />
               {wished ? "Wishlisted" : "Wishlist"}

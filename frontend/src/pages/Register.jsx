@@ -14,6 +14,7 @@ import {
   selectAuthStatus,
 } from "../features/auth/store/authSlice";
 import { zodResolver } from "../utils/zodResolver";
+import { useToast } from "../features/notifications/useToast";
 
 const emailCheck = registerSchema.shape.email;
 
@@ -25,6 +26,7 @@ const roles = [
 export default function Register() {
   const dispatch = useDispatch();
   const status = useSelector(selectAuthStatus);
+  const toast = useToast();
   const serverError = useSelector((s) => s.auth.error);
   const [socialError, setSocialError] = useState(null);
   const [searchParams] = useSearchParams();
@@ -56,6 +58,9 @@ export default function Register() {
   const onSubmit = async (values) => {
     setSocialError(null);
     const result = await dispatch(registerUser({ ...values, role }));
+    if (registerUser.fulfilled.match(result)) {
+      toast.success(`Welcome to Fashio, ${values.firstName}!`);
+    }
     if (registerUser.rejected.match(result)) {
       const fields = result.payload?.fields ?? {};
       const map = { username: "email", email: "email", password: "password" };

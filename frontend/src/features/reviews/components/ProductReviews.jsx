@@ -9,9 +9,11 @@ import { saveReview } from "../store/reviewsSlice";
 import RatingBreakdown from "./RatingBreakdown";
 import ReviewItem from "./ReviewItem";
 import WriteReviewModal from "./WriteReviewModal";
+import { useToast } from "../../notifications/useToast";
 
 export default function ProductReviews({ product }) {
   const dispatch = useDispatch();
+  const toast = useToast();
   const location = useLocation();
   const authenticated = useSelector(selectIsAuthenticated);
   const user = useSelector(selectUser);
@@ -51,6 +53,7 @@ export default function ProductReviews({ product }) {
       }),
     );
     setOpen(false);
+    toast.success("Thanks! Your review has been posted.");
   };
 
   return (
