@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import OrderSummary from "../features/cart/components/OrderSummary";
+import CartSummary from "../features/cart/components/CartSummary";
 import { zodResolver } from "../utils/zodResolver";
 import { buildOrder } from "../features/checkout/utils/orders";
 import { clearBag } from "../features/cart/store/bagSlice";
@@ -58,7 +58,7 @@ export default function Checkout() {
     formState: { errors },
   } = useForm({ resolver: zodResolver(schema) });
 
-  if (!lines.length && !placed) return <Navigate to="/bag" replace />;
+  if (!lines.length && !placed) return <Navigate to="/cart" replace />;
 
   // TODO: send to the orders API once it exists; for now orders live in the
   // client store so the flow can be demoed end to end.
@@ -127,11 +127,11 @@ export default function Checkout() {
           </section>
         </div>
 
-        <OrderSummary totals={totals}>
+        <CartSummary totals={totals}>
           <button type="submit" className="btn btn--brand btn--lg">
             Confirm order
           </button>
-        </OrderSummary>
+        </CartSummary>
       </form>
     </div>
   );

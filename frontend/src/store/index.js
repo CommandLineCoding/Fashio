@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import auth, { logout, setTokens } from "../features/auth/store/authSlice";
 import bag from "../features/cart/store/bagSlice";
+import cartDrawer from "../features/cart/store/cartDrawerSlice";
 import wishlist from "../features/cart/store/wishlistSlice";
 import orders from "../features/checkout/store/ordersSlice";
 import { configureApiAuth } from "../services/api";
@@ -27,13 +28,15 @@ function load() {
 }
 
 export const store = configureStore({
-  reducer: { auth, bag, wishlist, orders },
+  reducer: { auth, bag, cartDrawer, wishlist, orders },
   preloadedState: load(),
 });
 
 store.subscribe(() => {
   try {
-    localStorage.setItem(KEY, JSON.stringify(store.getState()));
+    // UI-only slices (such as the cart drawer) are not persisted.
+    const { auth, bag, wishlist, orders } = store.getState();
+    localStorage.setItem(KEY, JSON.stringify({ auth, bag, wishlist, orders }));
   } catch {
     // storage unavailable (private mode / quota): state stays in memory only
   }

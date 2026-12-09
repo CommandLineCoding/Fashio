@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import ProductCard from "../features/catalog/components/ProductCard";
+import { pluralize } from "../utils/format";
 import { getProduct } from "../features/catalog/data/catalog";
 
 export default function Wishlist() {
@@ -10,7 +11,8 @@ export default function Wishlist() {
   return (
     <div className="container page">
       <h1 className="page-title">
-        My Wishlist <span className="muted">({items.length} items)</span>
+        My Wishlist{" "}
+        <span className="muted">({pluralize(items.length, "item")})</span>
       </h1>
 
       {items.length ? (

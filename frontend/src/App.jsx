@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import AuthLayout from "./layouts/AuthLayout";
 import Home from "./pages/Home";
@@ -8,7 +8,7 @@ import Shop from "./pages/Shop";
 import NotFound from "./pages/NotFound";
 import ProductDetail from "./pages/ProductDetail";
 import Wishlist from "./pages/Wishlist";
-import Bag from "./pages/Bag";
+import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
 import Profile from "./pages/Profile";
@@ -32,7 +32,8 @@ export default function App() {
           <Route path="shop/:section" element={<Shop />} />
           <Route path="product/:id" element={<ProductDetail />} />
           <Route path="wishlist" element={<Wishlist />} />
-          <Route path="bag" element={<Bag />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="bag" element={<Navigate to="/cart" replace />} />
           <Route path="seller" element={<Seller />} />
           <Route path="sellers/:sellerId" element={<SellerDetails />} />
           <Route element={<ProtectedRoute />}>
