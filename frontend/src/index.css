@@ -1,4 +1,6 @@
 :root {
+  --content-max: 1280px;
+
   --brand: #e11d57; /* fills with white text (4.65:1) */
   --brand-dark: #bb0040;
   --ink: #1a1c22;
@@ -20,6 +22,19 @@
   background: var(--page);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Use more of large monitors; the header and page content stay aligned. */
+@media (min-width: 1600px) {
+  :root {
+    --content-max: 1440px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --content-max: 1720px;
+  }
 }
 
 *,
@@ -76,7 +91,7 @@ img {
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 24px;
 }

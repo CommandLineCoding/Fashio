@@ -2280,3 +2280,10 @@
   min-width: 18px;
   min-height: 18px;
 }
+
+/* Wide screens fit a fourth product column. */
+@media (min-width: 1500px) {
+  .shop__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
