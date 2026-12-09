@@ -8,8 +8,14 @@ const ordersSlice = createSlice({
     placeOrder(state, { payload }) {
       state.list.unshift(payload);
     },
+    cancelOrder(state, { payload: id }) {
+      const order = state.list.find((o) => o.id === id);
+      if (order && (order.status ?? "confirmed") === "confirmed") {
+        order.status = "cancelled";
+      }
+    },
   },
 });
 
-export const { placeOrder } = ordersSlice.actions;
+export const { placeOrder, cancelOrder } = ordersSlice.actions;
 export default ordersSlice.reducer;

@@ -104,7 +104,7 @@ export default function Navbar() {
           <Link to="/seller" className="pill-outline">
             Become a Seller
           </Link>
-          <HeaderAction to="/profile" icon={User} label="Profile" />
+          <HeaderAction to="/account" icon={User} label="Profile" />
           <HeaderAction
             to="/wishlist"
             icon={Heart}

@@ -3,6 +3,7 @@ export function buildOrder({ lines, address, payment, totals }) {
   return {
     id: `FSH${Date.now().toString().slice(-8)}`,
     placedAt: new Date().toISOString(),
+    status: "confirmed",
     payment: payment.method,
     paymentLabel: payment.label,
     address,

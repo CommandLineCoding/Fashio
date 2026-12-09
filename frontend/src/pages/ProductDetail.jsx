@@ -5,6 +5,7 @@ import { Heart, RotateCcw, ShoppingBag, Star, Truck } from "lucide-react";
 import ProductCard from "../features/catalog/components/ProductCard";
 import ProductGallery from "../features/catalog/components/ProductGallery";
 import ScrollSlider from "../components/ScrollSlider";
+import ProductReviews from "../features/reviews/components/ProductReviews";
 import SellerInfoCard from "../features/sellers/components/SellerInfoCard";
 import { getSeller } from "../features/sellers/data/sellers";
 import NotFound from "./NotFound";
@@ -170,6 +171,8 @@ function Detail({ product }) {
           </div>
         </div>
       </div>
+
+      <ProductReviews product={product} />
 
       {similar.length > 0 && (
         <section className="section" aria-labelledby="similar-title">

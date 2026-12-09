@@ -75,17 +75,21 @@ Rules:
 
 ```text
 frontend/src/
-├── components/     generic, reusable primitives (Logo, brand icons, modals, toasts)
+├── components/     generic, reusable primitives (Logo, brand icons, Modal, ScrollSlider, FormAlert)
 ├── features/       domain code: components, store slices, utils and data per domain
-│   ├── auth/       password strength, auth state and services
-│   ├── catalog/    product data, filtering/sorting, ProductCard, ShopFilters
-│   ├── cart/       bag and wishlist slices, selectors, OrderSummary
-│   ├── checkout/   orders slice and order builder
-│   └── home/       landing page content and hooks
-├── layouts/        page shells: MainLayout, AuthLayout, Navbar, Footer
-├── pages/          route views that compose features and layouts
-├── services/       API interaction layer (Axios instance, per-domain calls)
-├── store/          Redux store setup; combines the feature reducers
+│   ├── auth/       auth slice, schemas, protected route, social login and password components
+│   ├── catalog/    product data, filtering/sorting, product card, grid, filters, gallery
+│   ├── cart/       bag and wishlist slices, selectors, cart drawer, cart rows and summary
+│   ├── checkout/   orders slice, order status helpers, checkout steps and payment widgets
+│   ├── profile/    saved addresses slice, address form and card, inline-editable fields
+│   ├── reviews/    reviews slice, rating components, review list and write-a-review modal
+│   ├── sellers/    seller directory, seller card and products-by-seller grid
+│   └── home/       landing page sections, content and hooks
+├── hooks/          shared hooks (useDialog: focus trap, Escape, scroll lock for dialogs)
+├── layouts/        page shells: MainLayout, AuthLayout, AccountLayout, Navbar, Footer
+├── pages/          route views that compose features and layouts (pages/account/* for the dashboard)
+├── services/       API interaction layer (Axios instance with token refresh, auth and payment services)
+├── store/          Redux store setup; combines the feature reducers and persists them to localStorage
 ├── utils/          framework-agnostic helpers shared across features
 ├── styles/         global CSS (layout, home, auth, pages) on top of index.css tokens
 ├── App.jsx         route table
@@ -95,8 +99,10 @@ frontend/src/
 Rules:
 
 - **Where code goes:** generic UI in `components/`; anything that knows about a domain (products, bag, orders, auth) in `features/<domain>/`; route-level composition in `pages/`. A feature must not import from `pages/`.
-- **State:** Redux Toolkit slices live inside their feature and are registered in `store/index.js`. Bag, wishlist and orders are persisted to `localStorage` so the shopping flow survives a reload.
+- **State:** Redux Toolkit slices live inside their feature and are registered in `store/index.js`. Auth, bag, wishlist, orders, addresses and reviews are persisted to `localStorage` so the shopping flow survives a reload; UI-only state (such as the cart drawer) is not.
 - **Forms:** React Hook Form with Zod schemas.
+- **API client:** all HTTP goes through `services/api.js`. With `VITE_API_BASE_URL` unset (or `VITE_USE_MOCK_API=true`) the services fall back to local mocks so the UI stays demoable without a backend.
+- **Dialogs and drawers:** build them on `components/Modal` or `hooks/useDialog` so focus handling, Escape and scroll locking stay consistent.
 - **Styling:** plain CSS using the design tokens declared in `src/index.css` (`--brand`, `--ink`, `--line`, ...). Reuse existing classes (`.btn`, `.input`, `.panel`, `.chip-off`) before adding new ones. Layouts must work from 320px up with no horizontal scroll: grid tracks use `minmax(0, 1fr)`.
 - **Lint rules to know:** the React Compiler ESLint rules reject impure calls (`Date.now()`) and ref reads during render. Keep such code in `utils/` or inside event handlers.
 - **Quality gate:** `npm run lint`, `npm run format:check` and `npm run build` must pass (enforced by `frontend-ci.yml`).
