@@ -2,9 +2,12 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import Logo from "../Logo";
-import { navLinks } from "../../data/mock";
-import { selectBagCount, selectWishlistCount } from "../../store/selectors";
+import Logo from "../components/Logo";
+import { navLinks } from "../features/home/content";
+import {
+  selectBagCount,
+  selectWishlistCount,
+} from "../features/cart/store/selectors";
 
 function HeaderAction({ to, icon, label, count }) {
   const Icon = icon;

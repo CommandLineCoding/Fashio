@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Heart, RotateCcw, ShoppingBag, Star, Truck } from "lucide-react";
-import ProductCard from "../components/ProductCard";
+import ProductCard from "../features/catalog/components/ProductCard";
 import NotFound from "./NotFound";
-import { getProduct, products } from "../data/catalog";
+import { getProduct, products } from "../features/catalog/data/catalog";
 import { formatPrice } from "../utils/format";
-import { addToBag } from "../store/bagSlice";
-import { toggleWishlist } from "../store/wishlistSlice";
-import { selectIsWished } from "../store/selectors";
+import { addToBag } from "../features/cart/store/bagSlice";
+import { toggleWishlist } from "../features/cart/store/wishlistSlice";
+import { selectIsWished } from "../features/cart/store/selectors";
 
 export default function ProductDetail() {
   const { id } = useParams();

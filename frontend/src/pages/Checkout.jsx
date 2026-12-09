@@ -3,12 +3,12 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import OrderSummary from "../components/OrderSummary";
+import OrderSummary from "../features/cart/components/OrderSummary";
 import { zodResolver } from "../utils/zodResolver";
-import { buildOrder } from "../utils/orders";
-import { clearBag } from "../store/bagSlice";
-import { placeOrder } from "../store/ordersSlice";
-import { selectBagLines, summarize } from "../store/selectors";
+import { buildOrder } from "../features/checkout/utils/orders";
+import { clearBag } from "../features/cart/store/bagSlice";
+import { placeOrder } from "../features/checkout/store/ordersSlice";
+import { selectBagLines, summarize } from "../features/cart/store/selectors";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter the recipient's full name"),

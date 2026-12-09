@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
-import bag from "./bagSlice";
-import wishlist from "./wishlistSlice";
-import orders from "./ordersSlice";
+import bag from "../features/cart/store/bagSlice";
+import wishlist from "../features/cart/store/wishlistSlice";
+import orders from "../features/checkout/store/ordersSlice";
 
 const KEY = "fashio-state-v1";
 

@@ -1,4 +1,4 @@
-import { products } from "./catalog";
+import { products } from "../catalog/data/catalog";
 
 // Placeholder content for the UI build. Swap the image URLs and data for
 // real API responses once the catalogue endpoints exist.
