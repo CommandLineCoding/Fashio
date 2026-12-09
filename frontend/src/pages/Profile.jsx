@@ -1,14 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { logout, selectUser } from "../features/auth/store/authSlice";
 import { formatPrice } from "../utils/format";
-
-// Placeholder identity until auth state exists.
-const user = {
-  name: "Fashio Shopper",
-  email: "shopper@example.com",
-  phone: "+91 98765 43210",
-};
 
 const tabs = [
   { id: "orders", label: "My Orders" },
@@ -18,6 +12,13 @@ const tabs = [
 const dateFmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" });
 
 export default function Profile() {
+  const dispatch = useDispatch();
+  const account = useSelector(selectUser);
+  const user = {
+    name: account?.name ?? account?.username ?? "Fashio Shopper",
+    email: account?.email ?? "Not provided",
+    phone: account?.phone ?? "Not provided",
+  };
   const [tab, setTab] = useState("orders");
   const orders = useSelector((s) => s.orders.list);
   const wishCount = useSelector((s) => s.wishlist.ids.length);
@@ -47,7 +48,9 @@ export default function Profile() {
             </button>
           ))}
           <Link to="/wishlist">Wishlist ({wishCount})</Link>
-          <Link to="/login">Log out</Link>
+          <button type="button" onClick={() => dispatch(logout())}>
+            Log out
+          </button>
         </nav>
 
         <section className="panel">

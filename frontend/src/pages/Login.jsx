@@ -1,26 +1,38 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
-import { GithubIcon, GoogleIcon } from "../components/BrandIcons";
+import { useDispatch, useSelector } from "react-redux";
+import { ArrowRight } from "lucide-react";
+import FormAlert from "../components/FormAlert";
+import PasswordInput from "../features/auth/components/PasswordInput";
+import SocialLoginButton from "../features/auth/components/SocialLoginButton";
+import { loginSchema } from "../features/auth/schemas";
+import {
+  clearAuthError,
+  loginUser,
+  selectAuthStatus,
+} from "../features/auth/store/authSlice";
 import { zodResolver } from "../utils/zodResolver";
 
-const schema = z.object({
-  identifier: z.string().trim().min(1, "Enter your email or mobile number"),
-  password: z.string().min(1, "Enter your password"),
-});
-
 export default function Login() {
-  const [showPassword, setShowPassword] = useState(false);
+  const dispatch = useDispatch();
+  const status = useSelector(selectAuthStatus);
+  const serverError = useSelector((s) => s.auth.error);
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({ resolver: zodResolver(schema) });
+  } = useForm({ resolver: zodResolver(loginSchema) });
 
-  // TODO: wire to the auth API once the login endpoint exists.
-  const onSubmit = () => {};
+  // Don't show a stale error from a previous visit.
+  useEffect(() => {
+    dispatch(clearAuthError());
+  }, [dispatch]);
+
+  // On success the auth state flips and AuthLayout redirects to where the
+  // user was heading (or home).
+  const onSubmit = (values) => dispatch(loginUser(values));
+  const loading = status === "loading";
 
   return (
     <div className="auth-card auth-card--login">
@@ -31,14 +43,8 @@ export default function Login() {
         </p>
 
         <div className="social-stack">
-          <button type="button" className="btn btn--social">
-            <GoogleIcon size={22} />
-            Continue with Google
-          </button>
-          <button type="button" className="btn btn--dark">
-            <GithubIcon size={24} />
-            Continue with GitHub
-          </button>
+          <SocialLoginButton provider="google" />
+          <SocialLoginButton provider="github" />
         </div>
 
         <div className="divider">
@@ -46,6 +52,8 @@ export default function Login() {
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <FormAlert message={serverError} />
+
           <div className="field">
             <label htmlFor="identifier" className="field__label">
               Email or mobile number
@@ -70,29 +78,17 @@ export default function Login() {
               <label htmlFor="password" className="field__label">
                 Password
               </label>
-              <Link to="/login" className="link-brand">
+              <Link to="/forgot-password" className="link-brand">
                 Forgot Password?
               </Link>
             </div>
-            <div className="input-wrap">
-              <input
-                id="password"
-                className="input"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                aria-invalid={!!errors.password}
-                {...register("password")}
-              />
-              <button
-                type="button"
-                className="input-wrap__btn"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword((v) => !v)}
-              >
-                {showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
-              </button>
-            </div>
+            <PasswordInput
+              id="password"
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              aria-invalid={!!errors.password}
+              {...register("password")}
+            />
             {errors.password && (
               <p className="field__error" role="alert">
                 {errors.password.message}
@@ -100,15 +96,19 @@ export default function Login() {
             )}
           </div>
 
-          <button type="submit" className="btn btn--crimson btn--lg">
-            LOG IN
+          <button
+            type="submit"
+            className="btn btn--crimson btn--lg"
+            disabled={loading}
+          >
+            {loading ? "LOGGING IN…" : "LOG IN"}
           </button>
         </form>
       </div>
 
       <div className="auth-card__footer">
         Are you a vendor?{" "}
-        <Link to="/login">
+        <Link to="/seller">
           Log in to Seller Hub <ArrowRight size={16} />
         </Link>
       </div>

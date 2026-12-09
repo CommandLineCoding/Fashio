@@ -1,25 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
-import { ChevronDown, CircleCheck, Eye, EyeOff } from "lucide-react";
-import { GithubIcon, GoogleIcon } from "../components/BrandIcons";
-import { passwordStrength } from "../features/auth/utils/password";
+import { useDispatch, useSelector } from "react-redux";
+import { ChevronDown, CircleCheck } from "lucide-react";
+import FormAlert from "../components/FormAlert";
+import PasswordInput from "../features/auth/components/PasswordInput";
+import PasswordStrength from "../features/auth/components/PasswordStrength";
+import SocialLoginButton from "../features/auth/components/SocialLoginButton";
+import { registerSchema } from "../features/auth/schemas";
+import {
+  clearAuthError,
+  registerUser,
+  selectAuthStatus,
+} from "../features/auth/store/authSlice";
 import { zodResolver } from "../utils/zodResolver";
 
-const emailSchema = z.email();
-
-const schema = z.object({
-  firstName: z.string().trim().min(1, "Required"),
-  lastName: z.string().trim().min(1, "Required"),
-  email: z.email("Enter a valid email address"),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\d{10}$/, "Enter a 10-digit phone number"),
-  password: z.string().min(8, "Use at least 8 characters"),
-  terms: z.literal(true, { error: "Please accept the terms to continue" }),
-});
+const emailCheck = registerSchema.shape.email;
 
 const roles = [
   { id: "buyer", label: "Shopping Account (Buyer)" },
@@ -27,29 +23,47 @@ const roles = [
 ];
 
 export default function Register() {
+  const dispatch = useDispatch();
+  const status = useSelector(selectAuthStatus);
+  const serverError = useSelector((s) => s.auth.error);
+  const [socialError, setSocialError] = useState(null);
   const [searchParams] = useSearchParams();
   const [role, setRole] = useState(
     searchParams.get("role") === "vendor" ? "vendor" : "buyer",
   );
-  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors },
   } = useForm({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(registerSchema),
     defaultValues: { terms: false },
   });
 
+  useEffect(() => {
+    dispatch(clearAuthError());
+  }, [dispatch]);
+
   const email = useWatch({ control, name: "email" }) ?? "";
   const password = useWatch({ control, name: "password" }) ?? "";
-  const emailValid = emailSchema.safeParse(email).success;
-  const strength = passwordStrength(password);
+  const emailValid = emailCheck.safeParse(email).success;
+  const loading = status === "loading";
 
-  // TODO: wire to POST /api/auth/register/. The API currently takes
-  // username/email/password only; role, names and phone need backend support.
-  const onSubmit = () => {};
+  // The API only stores username/email/password for now; role and phone stay
+  // client-side. Field errors from the API are mapped back onto the form.
+  const onSubmit = async (values) => {
+    setSocialError(null);
+    const result = await dispatch(registerUser({ ...values, role }));
+    if (registerUser.rejected.match(result)) {
+      const fields = result.payload?.fields ?? {};
+      const map = { username: "email", email: "email", password: "password" };
+      for (const [key, message] of Object.entries(fields)) {
+        if (map[key]) setError(map[key], { message });
+      }
+    }
+  };
 
   return (
     <div className="auth-card auth-card--register">
@@ -76,6 +90,8 @@ export default function Register() {
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <FormAlert message={socialError ?? serverError} />
+
         <div className="field-pair">
           <div>
             <input
@@ -151,45 +167,18 @@ export default function Register() {
         </div>
 
         <div className="field">
-          <div className="input-wrap">
-            <input
-              className="input"
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              aria-label="Password"
-              autoComplete="new-password"
-              aria-invalid={!!errors.password}
-              {...register("password")}
-            />
-            <button
-              type="button"
-              className="input-wrap__btn"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              onClick={() => setShowPassword((v) => !v)}
-            >
-              {showPassword ? <EyeOff size={24} /> : <Eye size={24} />}
-            </button>
-          </div>
+          <PasswordInput
+            iconSize={24}
+            placeholder="Password"
+            aria-label="Password"
+            autoComplete="new-password"
+            aria-invalid={!!errors.password}
+            {...register("password")}
+          />
           {errors.password && (
             <p className="field__error">{errors.password.message}</p>
           )}
-          {strength.score > 0 && (
-            <div className="strength" aria-live="polite">
-              <div className="strength__bars">
-                {[1, 2, 3].map((n) => (
-                  <span
-                    key={n}
-                    className={
-                      n <= strength.score
-                        ? `is-on is-level-${strength.score}`
-                        : ""
-                    }
-                  />
-                ))}
-              </div>
-              <span className="strength__label">{strength.label}</span>
-            </div>
-          )}
+          <PasswordStrength value={password} />
         </div>
 
         <label className="terms">
@@ -201,8 +190,12 @@ export default function Register() {
         </label>
         {errors.terms && <p className="field__error">{errors.terms.message}</p>}
 
-        <button type="submit" className="btn btn--brand btn--lg">
-          CREATE ACCOUNT
+        <button
+          type="submit"
+          className="btn btn--brand btn--lg"
+          disabled={loading}
+        >
+          {loading ? "CREATING ACCOUNT…" : "CREATE ACCOUNT"}
         </button>
       </form>
 
@@ -210,12 +203,16 @@ export default function Register() {
         <span>Or sign up using</span>
       </div>
       <div className="social-round">
-        <button type="button" aria-label="Sign up with Google">
-          <GoogleIcon size={26} />
-        </button>
-        <button type="button" aria-label="Sign up with GitHub">
-          <GithubIcon size={28} />
-        </button>
+        <SocialLoginButton
+          provider="google"
+          variant="round"
+          onError={setSocialError}
+        />
+        <SocialLoginButton
+          provider="github"
+          variant="round"
+          onError={setSocialError}
+        />
       </div>
     </div>
   );

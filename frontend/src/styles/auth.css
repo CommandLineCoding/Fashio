@@ -386,21 +386,6 @@
   gap: 20px;
 }
 
-.social-round button {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
-}
-
-.social-round button:hover {
-  background: var(--field);
-}
-
 @media (max-width: 720px) {
   .auth__header {
     padding: 20px 16px;
@@ -447,4 +432,69 @@
 
 .auth-card--register form .btn {
   margin-top: 0;
+}
+
+/* Auth feedback and states */
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  border: 1px solid #f3c1c1;
+  border-radius: 12px;
+  background: #fff4f4;
+  color: var(--warning);
+  font-size: 14px;
+}
+
+.form-alert svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-title--md {
+  margin-top: 0;
+  font-size: 30px;
+}
+
+.auth-card__body--center {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.auth-card__body--center .btn {
+  margin-top: 16px;
+}
+
+.auth-card__icon {
+  margin-bottom: 12px;
+  color: var(--success);
+}
+
+.social-round__btn {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+}
+
+.social-round__btn:hover:not(:disabled) {
+  background: var(--field);
+}
+
+.social-round__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
