@@ -13,6 +13,9 @@ import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
 import Profile from "./pages/Profile";
 import Seller from "./pages/Seller";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/auth.css";
@@ -29,15 +32,20 @@ export default function App() {
           <Route path="product/:id" element={<ProductDetail />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="bag" element={<Bag />} />
-          <Route path="checkout" element={<Checkout />} />
-          <Route path="order/:id" element={<OrderSuccess />} />
-          <Route path="profile" element={<Profile />} />
           <Route path="seller" element={<Seller />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="checkout" element={<Checkout />} />
+            <Route path="order/:id" element={<OrderSuccess />} />
+            <Route path="profile" element={<Profile />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+          <Route path="signup" element={<Register />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="reset-password" element={<ResetPassword />} />
         </Route>
       </Routes>
     </BrowserRouter>
