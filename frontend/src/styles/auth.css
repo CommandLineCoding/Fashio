@@ -236,7 +236,7 @@
 
 .field-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
   margin-top: 28px;
 }
@@ -357,7 +357,7 @@
 /* Role toggle */
 .role-toggle {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   padding: 5px;
   border-radius: 999px;
   background: var(--field);
@@ -428,7 +428,7 @@
   }
 
   .field-pair {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
