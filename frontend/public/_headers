@@ -1,0 +1,9 @@
+# Response headers applied by Cloudflare to the built site.
+# Caching is left at Cloudflare's default (revalidate with ETag) on purpose: with
+# the single-page-app fallback, a request for an old chunk returns index.html,
+# which must never be cached as if it were that script.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

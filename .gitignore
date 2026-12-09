@@ -69,3 +69,5 @@ docker-compose.override.yml
 *~
 
 act-history.json
+# Wrangler local state
+.wrangler/

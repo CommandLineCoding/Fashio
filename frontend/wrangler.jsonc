@@ -1,0 +1,14 @@
+// Cloudflare Workers (static assets) config for the frontend. There is no
+// server code: Cloudflare serves the Vite build output directly.
+// Deployed by .github/workflows/frontend-deploy.yml.
+{
+  "name": "fashio",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for unknown paths so deep links such as /shop/men work.
+    "not_found_handling": "single-page-application",
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+}

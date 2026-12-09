@@ -134,5 +134,25 @@ docker compose up --build      # or: podman compose up --build
 | ----------------- | ---------------------------------------------------------- |
 | `backend-ci.yml`  | `uv sync --frozen`, `ruff check`, `ruff format --check`, `pytest` against Postgres 16 |
 | `frontend-ci.yml` | `npm ci`, `npm run format:check`, `npm run lint`, `npm run build` |
+| `frontend-deploy.yml` | builds the frontend and validates the Cloudflare config; on `main` it also deploys |
 
 A pull request is mergeable only when the relevant workflow is green.
+
+## 7. Frontend hosting (Cloudflare Workers)
+
+The built SPA is served as static assets by a Cloudflare Worker named `fashio` (`frontend/wrangler.jsonc`). Unknown paths return `index.html`, so client-side routes can be opened directly; response headers come from `frontend/public/_headers`. `frontend-deploy.yml` deploys on every push to `main` that touches `frontend/`, and can also be run by hand from the Actions tab.
+
+One-time setup by a repository admin:
+
+1. In the Cloudflare dashboard, make sure the account has a `workers.dev` subdomain (Workers & Pages).
+2. Create an API token from the **Edit Cloudflare Workers** template, limited to your account, and copy the account ID.
+3. Add both as repository secrets. Each command prompts for the value, so it never lands in shell history:
+
+   ```bash
+   gh secret set CLOUDFLARE_API_TOKEN
+   gh secret set CLOUDFLARE_ACCOUNT_ID
+   ```
+
+4. Run the **Frontend Deploy** workflow (or push to `main`). The site appears at `https://fashio.<your-subdomain>.workers.dev`.
+
+Until the secrets exist the deploy job is skipped and the workflow stays green. The hosted site uses mock sign-in, payments and data unless you set the repository variable `VITE_API_BASE_URL`; pointing it at a real API also requires that API to allow the site's origin (CORS).
