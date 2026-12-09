@@ -144,8 +144,8 @@ The built SPA is served as static assets by a Cloudflare Worker named `fashio` (
 
 One-time setup by a repository admin:
 
-1. In the Cloudflare dashboard, make sure the account has a `workers.dev` subdomain (Workers & Pages).
-2. Create an API token from the **Edit Cloudflare Workers** template, limited to your account, and copy the account ID.
+1. The `commandlinecoding.in` zone must be on the same Cloudflare account, with no existing DNS record for `fashio`.
+2. Create an API token from the **Edit Cloudflare Workers** template, limited to your account and the `commandlinecoding.in` zone, and copy the account ID.
 3. Add both as repository secrets. Each command prompts for the value, so it never lands in shell history:
 
    ```bash
@@ -153,6 +153,6 @@ One-time setup by a repository admin:
    gh secret set CLOUDFLARE_ACCOUNT_ID
    ```
 
-4. Run the **Frontend Deploy** workflow (or push to `main`). The site appears at `https://fashio.<your-subdomain>.workers.dev`.
+4. Run the **Frontend Deploy** workflow (or push to `main`). The site appears at `https://fashio.commandlinecoding.in` (the certificate can take a few minutes the first time).
 
 Until the secrets exist the deploy job is skipped and the workflow stays green. The hosted site uses mock sign-in, payments and data unless you set the repository variable `VITE_API_BASE_URL`; pointing it at a real API also requires that API to allow the site's origin (CORS).
