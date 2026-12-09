@@ -54,7 +54,7 @@
 
 .categories {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -219,6 +219,7 @@
 
 .product__price {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
@@ -245,18 +246,18 @@
 
 .trending {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
 @media (max-width: 900px) {
   .categories {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 24px;
   }
 
   .trending {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .deals__scroller {
@@ -266,6 +267,18 @@
 
 @media (max-width: 480px) {
   .trending {
-    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .product__body {
+    padding: 10px;
+  }
+
+  .product__price {
+    gap: 4px 6px;
+  }
+
+  .chip-off {
+    margin-left: 0;
   }
 }

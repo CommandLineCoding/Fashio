@@ -163,6 +163,7 @@
 }
 
 .search {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -238,7 +239,7 @@
 
 .footer__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding-top: 40px;
   padding-bottom: 32px;
@@ -355,7 +356,25 @@
     display: none;
   }
 
+  .navbar__inner {
+    padding: 12px 16px;
+  }
+
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .newsletter {
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
