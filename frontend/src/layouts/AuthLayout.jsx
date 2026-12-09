@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import Logo from "../Logo";
+import Logo from "../components/Logo";
 
 const headerLinks = {
   "/login": { to: "/register", label: "New to Fashio? Create Account" },

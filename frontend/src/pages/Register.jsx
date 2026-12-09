@@ -4,7 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { ChevronDown, CircleCheck, Eye, EyeOff } from "lucide-react";
 import { GithubIcon, GoogleIcon } from "../components/BrandIcons";
-import { passwordStrength } from "../utils/password";
+import { passwordStrength } from "../features/auth/utils/password";
 import { zodResolver } from "../utils/zodResolver";
 
 const emailSchema = z.email();

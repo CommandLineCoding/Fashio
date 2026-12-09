@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { SlidersHorizontal } from "lucide-react";
-import ProductCard from "../components/ProductCard";
-import ShopFilters from "../components/ShopFilters";
+import ProductCard from "../features/catalog/components/ProductCard";
+import ShopFilters from "../features/catalog/components/ShopFilters";
 import NotFound from "./NotFound";
-import { products } from "../data/catalog";
-import { filterProducts, sections, sortOptions } from "../utils/filterProducts";
+import { products } from "../features/catalog/data/catalog";
+import {
+  filterProducts,
+  sections,
+  sortOptions,
+} from "../features/catalog/utils/filterProducts";
 
 export default function Shop() {
   const { section = "all" } = useParams();

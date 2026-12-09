@@ -1,4 +1,4 @@
-import { getProduct } from "../data/catalog";
+import { getProduct } from "../../catalog/data/catalog";
 
 export const selectBagCount = (s) =>
   s.bag.lines.reduce((sum, l) => sum + l.qty, 0);

@@ -1,10 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Trash2 } from "lucide-react";
-import OrderSummary from "../components/OrderSummary";
+import OrderSummary from "../features/cart/components/OrderSummary";
 import { formatPrice } from "../utils/format";
-import { removeFromBag, setQty } from "../store/bagSlice";
-import { selectBagLines, summarize } from "../store/selectors";
+import { removeFromBag, setQty } from "../features/cart/store/bagSlice";
+import { selectBagLines, summarize } from "../features/cart/store/selectors";
 
 export default function Bag() {
   const dispatch = useDispatch();

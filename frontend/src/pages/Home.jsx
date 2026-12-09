@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import ProductCard from "../components/ProductCard";
-import { useCountdown } from "../hooks/useCountdown";
-import { categories, hero, hotDeals, trending } from "../data/mock";
+import ProductCard from "../features/catalog/components/ProductCard";
+import { useCountdown } from "../features/home/hooks/useCountdown";
+import { categories, hero, hotDeals, trending } from "../features/home/content";
 
 const DEAL_WINDOW_MS = (4 * 3600 + 12 * 60 + 45) * 1000;
 

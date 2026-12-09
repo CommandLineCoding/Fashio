@@ -1,4 +1,4 @@
-import { footerColumns } from "../../data/mock";
+import { footerColumns } from "../features/home/content";
 
 export default function Footer() {
   return (

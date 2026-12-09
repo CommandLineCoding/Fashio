@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import ProductCard from "../components/ProductCard";
-import { getProduct } from "../data/catalog";
+import ProductCard from "../features/catalog/components/ProductCard";
+import { getProduct } from "../features/catalog/data/catalog";
 
 export default function Wishlist() {
   const ids = useSelector((s) => s.wishlist.ids);

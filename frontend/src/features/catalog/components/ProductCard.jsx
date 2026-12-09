@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Heart } from "lucide-react";
-import { formatPrice } from "../utils/format";
-import { toggleWishlist } from "../store/wishlistSlice";
-import { selectIsWished } from "../store/selectors";
+import { formatPrice } from "../../../utils/format";
+import { toggleWishlist } from "../../cart/store/wishlistSlice";
+import { selectIsWished } from "../../cart/store/selectors";
 
 export default function ProductCard({ product, variant = "grid" }) {
   const { id, brand, name, price, mrp, discount, image } = product;

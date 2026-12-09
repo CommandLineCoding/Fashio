@@ -1,4 +1,4 @@
-import { formatPrice } from "../utils/format";
+import { formatPrice } from "../../../utils/format";
 
 export default function OrderSummary({ totals, children }) {
   const { mrp, savings, shipping, total } = totals;
