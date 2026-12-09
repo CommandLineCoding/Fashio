@@ -19,12 +19,32 @@ export const hero = {
 };
 
 export const categories = [
-  { name: "Men's Wear", image: img("cat-men", 200, 200) },
-  { name: "Women's Wear", image: img("cat-women", 200, 200) },
-  { name: "Footwear", image: img("cat-footwear", 200, 200) },
-  { name: "Accessories", image: img("cat-accessories", 200, 200) },
-  { name: "Ethnic", image: img("cat-ethnic", 200, 200) },
-  { name: "Activewear", image: img("cat-active", 200, 200) },
+  { name: "Men's Wear", to: "/shop/men", image: img("cat-men", 200, 200) },
+  {
+    name: "Women's Wear",
+    to: "/shop/women",
+    image: img("cat-women", 200, 200),
+  },
+  {
+    name: "Footwear",
+    to: "/shop/all?category=Footwear",
+    image: img("cat-footwear", 200, 200),
+  },
+  {
+    name: "Accessories",
+    to: "/shop/all?category=Accessories",
+    image: img("cat-accessories", 200, 200),
+  },
+  {
+    name: "Ethnic",
+    to: "/shop/all?category=Ethnic",
+    image: img("cat-ethnic", 200, 200),
+  },
+  {
+    name: "Activewear",
+    to: "/shop/all?category=Activewear",
+    image: img("cat-active", 200, 200),
+  },
 ];
 
 export const hotDeals = products.filter((p) => p.tags.includes("deal"));

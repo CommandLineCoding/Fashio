@@ -4,9 +4,12 @@ import AuthLayout from "./components/layout/AuthLayout";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Shop from "./pages/Shop";
+import NotFound from "./pages/NotFound";
 import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/auth.css";
+import "./styles/pages.css";
 
 export default function App() {
   return (
@@ -14,6 +17,9 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
+          <Route path="shop" element={<Shop />} />
+          <Route path="shop/:section" element={<Shop />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="login" element={<Login />} />
