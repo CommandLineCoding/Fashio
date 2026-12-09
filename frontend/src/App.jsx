@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Shop from "./pages/Shop";
 import NotFound from "./pages/NotFound";
+import ProductDetail from "./pages/ProductDetail";
 import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/auth.css";
@@ -19,6 +20,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="shop" element={<Shop />} />
           <Route path="shop/:section" element={<Shop />} />
+          <Route path="product/:id" element={<ProductDetail />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<AuthLayout />}>
