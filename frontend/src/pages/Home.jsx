@@ -17,7 +17,7 @@ export default function Home() {
         <div className="hero__content">
           <p className="hero__eyebrow">{hero.eyebrow}</p>
           <p className="hero__title">{hero.title}</p>
-          <Link to="/" className="btn btn--brand btn--sm">
+          <Link to="/shop/trending" className="btn btn--brand btn--sm">
             {hero.cta}
           </Link>
         </div>
@@ -30,7 +30,7 @@ export default function Home() {
         <ul className="categories">
           {categories.map((cat) => (
             <li key={cat.name}>
-              <Link to="/" className="category">
+              <Link to={cat.to} className="category">
                 <img src={cat.image} alt="" loading="lazy" />
                 <span>{cat.name}</span>
               </Link>
@@ -50,7 +50,7 @@ export default function Home() {
                 Ends in: <strong>{timeLeft}</strong>
               </p>
             </div>
-            <Link to="/" className="deals__all">
+            <Link to="/shop/all?discount=50" className="deals__all">
               View All
             </Link>
           </div>
