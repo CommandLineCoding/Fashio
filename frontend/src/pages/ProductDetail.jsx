@@ -11,6 +11,7 @@ import NotFound from "./NotFound";
 import { getProduct, products } from "../features/catalog/data/catalog";
 import { formatPrice } from "../utils/format";
 import { addToBag } from "../features/cart/store/bagSlice";
+import { openCart } from "../features/cart/store/cartDrawerSlice";
 import { toggleWishlist } from "../features/cart/store/wishlistSlice";
 import { selectIsWished } from "../features/cart/store/selectors";
 
@@ -52,6 +53,7 @@ function Detail({ product }) {
       return;
     }
     dispatch(addToBag({ id: product.id, size }));
+    dispatch(openCart());
     setAdded(true);
   };
 
@@ -122,7 +124,7 @@ function Detail({ product }) {
               <button
                 type="button"
                 className="btn btn--crimson btn--lg"
-                onClick={() => navigate("/bag")}
+                onClick={() => navigate("/cart")}
               >
                 <ShoppingBag size={20} /> Go to bag
               </button>
