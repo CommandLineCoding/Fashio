@@ -1,32 +1,34 @@
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import AuthLayout from "./layouts/AuthLayout";
-import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Shop from "./pages/Shop";
-import NotFound from "./pages/NotFound";
-import ProductDetail from "./pages/ProductDetail";
-import Wishlist from "./pages/Wishlist";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-import OrderSuccess from "./pages/OrderSuccess";
 import AccountLayout from "./layouts/AccountLayout";
-import AccountProfile from "./pages/account/Profile";
-import AccountAddresses from "./pages/account/Addresses";
-import AccountOrders from "./pages/account/Orders";
-import AccountOrderDetails from "./pages/account/OrderDetails";
-import Seller from "./pages/Seller";
-import Info from "./pages/Info";
 import Toaster from "./features/notifications/components/Toaster";
-import SellerDetails from "./pages/SellerDetails";
-import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/auth.css";
 import "./styles/pages.css";
+
+const Home = lazy(() => import("./pages/Home"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Shop = lazy(() => import("./pages/Shop"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
+const AccountProfile = lazy(() => import("./pages/account/Profile"));
+const AccountAddresses = lazy(() => import("./pages/account/Addresses"));
+const AccountOrders = lazy(() => import("./pages/account/Orders"));
+const AccountOrderDetails = lazy(() => import("./pages/account/OrderDetails"));
+const Seller = lazy(() => import("./pages/Seller"));
+const Info = lazy(() => import("./pages/Info"));
+const SellerDetails = lazy(() => import("./pages/SellerDetails"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 
 export default function App() {
   return (

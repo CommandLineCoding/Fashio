@@ -22,7 +22,20 @@ export default class ErrorBoundary extends Component {
     }
   }
 
-  retry = () => this.setState({ error: null });
+  // A lazy route that failed to download stays failed for this session, so
+  // reload the page to try the network again.
+  retry = () => {
+    const message = this.state.error?.message ?? "";
+    if (
+      /dynamically imported module|Loading chunk|Importing a module script/i.test(
+        message,
+      )
+    ) {
+      window.location.reload();
+      return;
+    }
+    this.setState({ error: null });
+  };
 
   render() {
     if (this.state.error) return <ErrorFallback onRetry={this.retry} />;

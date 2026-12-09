@@ -75,6 +75,7 @@ function Detail({ product }) {
       <div className="pdp__grid">
         <ProductGallery
           images={product.images}
+          thumbs={product.thumbs}
           alt={`${product.brand} ${product.name}`}
         />
 

@@ -1,8 +1,9 @@
 import { products } from "../catalog/data/catalog";
+import { placeholderImage } from "../../utils/image";
 
 // Placeholder content for the UI build. Swap the image URLs and data for
 // real API responses once the catalogue endpoints exist.
-const img = (seed, w, h) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+const img = (seed, w, h) => placeholderImage(seed, w, h);
 
 export const navLinks = [
   { label: "Men", to: "/shop/men" },
@@ -15,35 +16,36 @@ export const hero = {
   eyebrow: "Festive Lookbook 2026",
   title: "Up to 60% OFF on Top Brands",
   cta: "Explore Now",
+  imageSeed: "fashio-hero",
   image: img("fashio-hero", 1600, 780),
 };
 
 export const categories = [
-  { name: "Men's Wear", to: "/shop/men", image: img("cat-men", 200, 200) },
+  { name: "Men's Wear", to: "/shop/men", image: img("cat-men", 176, 176) },
   {
     name: "Women's Wear",
     to: "/shop/women",
-    image: img("cat-women", 200, 200),
+    image: img("cat-women", 176, 176),
   },
   {
     name: "Footwear",
     to: "/shop/all?category=Footwear",
-    image: img("cat-footwear", 200, 200),
+    image: img("cat-footwear", 176, 176),
   },
   {
     name: "Accessories",
     to: "/shop/all?category=Accessories",
-    image: img("cat-accessories", 200, 200),
+    image: img("cat-accessories", 176, 176),
   },
   {
     name: "Ethnic",
     to: "/shop/all?category=Ethnic",
-    image: img("cat-ethnic", 200, 200),
+    image: img("cat-ethnic", 176, 176),
   },
   {
     name: "Activewear",
     to: "/shop/all?category=Activewear",
-    image: img("cat-active", 200, 200),
+    image: img("cat-active", 176, 176),
   },
 ];
 

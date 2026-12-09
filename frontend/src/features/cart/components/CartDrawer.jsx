@@ -54,7 +54,7 @@ export default function CartDrawer() {
               {lines.map(({ id, size, qty, product }) => (
                 <li key={`${id}-${size}`} className="mini">
                   <Link to={`/product/${id}`} onClick={close}>
-                    <img src={product.image} alt="" width="64" height="80" />
+                    <img src={product.thumb} alt="" width="64" height="80" />
                   </Link>
                   <div className="mini__info">
                     <p className="product__brand">{product.brand}</p>

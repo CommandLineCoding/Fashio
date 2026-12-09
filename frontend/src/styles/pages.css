@@ -20,7 +20,7 @@
 }
 
 .crumbs a:hover {
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .empty {
@@ -313,7 +313,7 @@
   padding: 4px 10px;
   border-radius: 6px;
   background: #e0f6f0;
-  color: var(--success);
+  color: var(--success-text);
   font-size: 14px;
   font-weight: 700;
 }
@@ -408,14 +408,14 @@
 .btn--outline:hover,
 .btn--outline.is-on {
   border-color: var(--brand);
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .pdp__added {
   margin-top: 12px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .perks {
@@ -562,7 +562,7 @@
 }
 
 .summary__save {
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .summary__total {
@@ -578,7 +578,7 @@
   padding: 8px 12px;
   border-radius: 8px;
   background: #e0f6f0;
-  color: var(--success);
+  color: var(--success-text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -673,7 +673,7 @@
 }
 
 .success__icon {
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .success__panel {
@@ -1102,7 +1102,7 @@
   height: 44px;
   border-radius: 50%;
   background: #fff0f3;
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .seller-card__body {
@@ -1128,7 +1128,7 @@
 }
 
 .seller-card__meta svg {
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .seller-head {
@@ -1172,7 +1172,7 @@
 }
 
 .seller-head__stats svg:first-child {
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .seller-about {
@@ -1273,7 +1273,7 @@
 }
 
 .line__action:hover {
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .line__action--danger:hover {
@@ -1576,7 +1576,7 @@
 
 .address-card__tag--default {
   background: #e0f6f0;
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .address-card__actions {
@@ -2021,7 +2021,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--success);
+  color: var(--success-text);
   font-weight: 600;
 }
 
@@ -2144,7 +2144,7 @@
 
 .status--success {
   background: #e0f6f0;
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .status--info {
@@ -2250,4 +2250,33 @@
 
 .empty__icon {
   color: var(--brand);
+}
+
+/* Comfortable click targets (WCAG 2.2: at least 24px) */
+.link-button,
+.link-brand,
+.crumbs a,
+.deals__all,
+.line__action,
+.line__name,
+.filters__head button,
+.footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.line__name {
+  display: flex;
+}
+
+.input-wrap__btn {
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.check input,
+.terms input {
+  min-width: 18px;
+  min-height: 18px;
 }

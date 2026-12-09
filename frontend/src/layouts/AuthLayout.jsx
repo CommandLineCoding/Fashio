@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RouteErrorBoundary } from "../components/ErrorBoundary";
 import Logo from "../components/Logo";
+import PageLoader from "../components/PageLoader";
 import { selectIsAuthenticated } from "../features/auth/store/authSlice";
 
 const loginLink = { to: "/login", label: "Back to Log In" };
@@ -44,7 +46,9 @@ export default function AuthLayout() {
       </header>
       <main className="auth__main">
         <RouteErrorBoundary>
-          <Outlet />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </RouteErrorBoundary>
       </main>
     </div>

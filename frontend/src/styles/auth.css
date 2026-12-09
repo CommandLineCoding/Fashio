@@ -23,7 +23,7 @@
 .auth__header-link {
   font-size: 16px;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .auth__header--centered .auth__header-link {
@@ -230,7 +230,7 @@
 }
 
 .input-wrap__ok {
-  color: var(--success);
+  color: var(--success-text);
   pointer-events: none;
 }
 
@@ -343,7 +343,7 @@
 }
 
 .terms a {
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .terms a:hover {
@@ -476,7 +476,7 @@
 
 .auth-card__icon {
   margin-bottom: 12px;
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .social-round__btn {
